@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useProgram } from '../context/ProgramContext'
 import { putExercise, deleteExercise, getExerciseLibrary, updateExerciseMeta, getTags, putTags } from '../lib/dynamodb'
-import { MUSCLE_GROUPS, EXERCISE_FAMILIES } from '../constants/exerciseEnums'
+import { MUSCLE_GROUPS, EXERCISE_FAMILIES, FAMILY_DEFAULTS, GLOBAL_DEFAULT } from '../constants/exerciseEnums'
 import { resolveHistoryTags, DEFAULT_TAGS } from '../constants/tags'
 import TagChip from '../components/TagChip'
 import '../styles/ManageWorkout.css'
@@ -49,6 +49,26 @@ export default function ExerciseLibrary() {
     load()
   }, [])
 
+  function handleNewFamilyChange(family) {
+    setNewFamily(family)
+    const defaults = FAMILY_DEFAULTS[family]
+    if (!defaults) return
+    // Prefill only untouched fields so a user's own values are never clobbered.
+    if (!newRepRange[0] && !newRepRange[1]) setNewRepRange(defaults.repRange.map(String))
+    if (!newSets) setNewSets(String(defaults.sets))
+  }
+
+  // Clone metadata from an existing exercise (explicit action — overwrites all
+  // fields except the name, since this is still a new exercise).
+  function handleCloneFrom(name) {
+    const src = exerciseLibrary.find(e => e.name === name)
+    if (!src) return
+    setNewMuscleGroups(src.muscleGroups || [])
+    setNewFamily(src.family || '')
+    setNewRepRange(src.defaultRepRange ? src.defaultRepRange.map(String) : ['', ''])
+    setNewSets(src.defaultSets != null ? String(src.defaultSets) : '')
+  }
+
   async function handleAddExercise() {
     if (!newName.trim() || newMuscleGroups.length === 0) return
     const displayName = newName.trim()
@@ -59,8 +79,8 @@ export default function ExerciseLibrary() {
       displayName,
       muscleGroups: newMuscleGroups,
       family: newFamily || null,
-      defaultRepRange: newRepRange[0] && newRepRange[1] ? [Number(newRepRange[0]), Number(newRepRange[1])] : null,
-      defaultSets: newSets ? Number(newSets) : null,
+      defaultRepRange: newRepRange[0] && newRepRange[1] ? [Number(newRepRange[0]), Number(newRepRange[1])] : GLOBAL_DEFAULT.repRange,
+      defaultSets: newSets ? Number(newSets) : GLOBAL_DEFAULT.sets,
       createdAt: new Date().toISOString().split('T')[0],
     }
     await putExercise(exercise)
@@ -285,6 +305,12 @@ export default function ExerciseLibrary() {
         }}>+ Add Exercise</button>
       ) : (
         <div className="mw-add-form">
+          <select value="" onChange={e => handleCloneFrom(e.target.value)} className="mw-input">
+            <option value="">Copy from existing… (optional)</option>
+            {[...exerciseLibrary]
+              .sort((a, b) => (a.displayName || a.name).localeCompare(b.displayName || b.name))
+              .map(e => <option key={e.name} value={e.name}>{e.displayName || e.name}</option>)}
+          </select>
           <input type="text" placeholder="Exercise name" value={newName}
             onChange={e => setNewName(e.target.value)} className="mw-input" />
           <div className="mw-muscle-groups">
@@ -297,19 +323,19 @@ export default function ExerciseLibrary() {
               >{mg}</button>
             ))}
           </div>
-          <select value={newFamily} onChange={e => setNewFamily(e.target.value)} className="mw-input">
+          <select value={newFamily} onChange={e => handleNewFamilyChange(e.target.value)} className="mw-input">
             <option value="">Family (optional)</option>
             {EXERCISE_FAMILIES.map(f => <option key={f} value={f}>{f}</option>)}
           </select>
           <div className="mw-rep-range-row">
-            <input type="number" inputMode="numeric" placeholder="Min reps"
+            <input type="number" inputMode="numeric" placeholder={`${GLOBAL_DEFAULT.repRange[0]}`}
               value={newRepRange[0]} onChange={e => setNewRepRange([e.target.value, newRepRange[1]])}
               className="mw-input-small" />
             <span>–</span>
-            <input type="number" inputMode="numeric" placeholder="Max reps"
+            <input type="number" inputMode="numeric" placeholder={`${GLOBAL_DEFAULT.repRange[1]}`}
               value={newRepRange[1]} onChange={e => setNewRepRange([newRepRange[0], e.target.value])}
               className="mw-input-small" />
-            <input type="number" inputMode="numeric" placeholder="Sets"
+            <input type="number" inputMode="numeric" placeholder={`${GLOBAL_DEFAULT.sets} sets`}
               value={newSets} onChange={e => setNewSets(e.target.value)}
               className="mw-input-small" />
           </div>
