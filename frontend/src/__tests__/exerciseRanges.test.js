@@ -36,6 +36,27 @@ describe('getRangeRir', () => {
     expect(getRangeRir('T-Bar Row', BASE_SLOT, library)).toEqual({ repRange: [6, 10], rir: 2 })
   })
 
+  // End-to-end: a new exercise is created (slug-timestamp ID), added to the
+  // program as a plain string sub, then swapped in. It carries a defaultRepRange.
+  it('uses library defaultRepRange for a slug-ID sub that exists in the library', () => {
+    const slot = { ...BASE_SLOT, subs: ['t-bar-row-1790353668642', 'Chest-Supported DB Row'] }
+    const library = [{ name: 't-bar-row-1790353668642', displayName: 'T-Bar Row', defaultRepRange: [6, 10] }]
+    expect(getRangeRir('t-bar-row-1790353668642', slot, library)).toEqual({ repRange: [6, 10], rir: 2 })
+  })
+
+  // A slug-ID sub whose library record lacks defaultRepRange must still not crash.
+  it('falls back to slot range for a slug-ID sub with no defaultRepRange', () => {
+    const slot = { ...BASE_SLOT, subs: ['t-bar-row-1790353668642'] }
+    const library = [{ name: 't-bar-row-1790353668642', displayName: 'T-Bar Row' }]
+    expect(getRangeRir('t-bar-row-1790353668642', slot, library)).toEqual({ repRange: [8, 12], rir: 2 })
+  })
+
+  // Guards displayRange[0] in the render: slot itself has a null repRange (5/3/1).
+  it('returns null repRange when the base slot itself has none', () => {
+    const slot = { name: 'Barbell Back Squat', repRange: null, rir: null, is531: true }
+    expect(getRangeRir('mystery-exercise', slot, [])).toEqual({ repRange: null, rir: null })
+  })
+
   it('returns nulls for a falsy name', () => {
     expect(getRangeRir(null, BASE_SLOT, [])).toEqual({ repRange: null, rir: null })
     expect(getRangeRir('', BASE_SLOT, [])).toEqual({ repRange: null, rir: null })

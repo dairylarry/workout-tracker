@@ -86,4 +86,26 @@ describe('buildExerciseHistoryOps', () => {
     const ops = buildExerciseHistoryOps([next], [{}], { date: DATE, sessionType: SESSION_TYPE, tags: [] })
     expect(ops.every(o => o.op !== 'remove')).toBe(true)
   })
+
+  // End-to-end: new exercise created (slug-timestamp ID), added as a program sub,
+  // then swapped in. History must be keyed by the slug ID, and the original slot
+  // exercise's entry cleaned up — so the slug SK resolves to the right record.
+  it('keys history by slug-timestamp ID when swapped to a newly created exercise', () => {
+    const prev = makeEx('Machine Chest-Supported Row')
+    const next = makeEx('Machine Chest-Supported Row', 't-bar-row-1790353668642')
+    const ops = buildExerciseHistoryOps([next], [prev], { date: DATE, sessionType: SESSION_TYPE, tags: [] })
+    expect(ops).toHaveLength(2)
+    expect(ops[0]).toMatchObject({ op: 'remove', name: 'Machine Chest-Supported Row', args: { slotIndex: 0 } })
+    expect(ops[1]).toMatchObject({ op: 'update', name: 't-bar-row-1790353668642', entry: { slotIndex: 0 } })
+  })
+
+  // Swapping from one slug exercise to another (re-swap) removes the first slug's
+  // entry and writes the second — no stale entry left under the old slug.
+  it('removes the prior slug entry when re-swapping between two slug exercises', () => {
+    const prev = makeEx('Machine Chest-Supported Row', 't-bar-row-1790353668642')
+    const next = makeEx('Machine Chest-Supported Row', 'chest-supported-db-row-1790000000000')
+    const ops = buildExerciseHistoryOps([next], [prev], { date: DATE, sessionType: SESSION_TYPE, tags: [] })
+    expect(ops[0]).toMatchObject({ op: 'remove', name: 't-bar-row-1790353668642' })
+    expect(ops[1]).toMatchObject({ op: 'update', name: 'chest-supported-db-row-1790000000000' })
+  })
 })

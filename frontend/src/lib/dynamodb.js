@@ -1,6 +1,7 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb'
 import { DynamoDBDocumentClient, GetCommand, PutCommand, UpdateCommand, QueryCommand, DeleteCommand } from '@aws-sdk/lib-dynamodb'
 import { cacheSession, getCachedSession, cacheSessions, getCachedSessions, queueWrite } from './offlineCache'
+import { exerciseSK } from './exerciseKey'
 
 const client = new DynamoDBClient({
   region: import.meta.env.VITE_AWS_REGION,
@@ -315,7 +316,7 @@ export async function getExerciseLibrary() {
 export async function putExercise(exercise) {
   const item = {
     PK: 'EXERCISE_LIB',
-    SK: `EXERCISE#${exercise.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`,
+    SK: exerciseSK(exercise.name),
     ...exercise,
   }
   try {
@@ -326,7 +327,7 @@ export async function putExercise(exercise) {
 }
 
 export async function updateExerciseMeta(exercise) {
-  const sk = `EXERCISE#${exercise.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`
+  const sk = exerciseSK(exercise.name)
   try {
     await docClient.send(new UpdateCommand({
       TableName: TABLE,
@@ -352,7 +353,7 @@ export async function deleteExercise(exerciseName) {
   try {
     await docClient.send(new DeleteCommand({
       TableName: TABLE,
-      Key: { PK: 'EXERCISE_LIB', SK: `EXERCISE#${exerciseName.toLowerCase().replace(/\s+/g, '-')}` },
+      Key: { PK: 'EXERCISE_LIB', SK: exerciseSK(exerciseName) },
     }))
   } catch (e) {
     console.warn('Failed to delete exercise:', e.message)
@@ -365,7 +366,7 @@ export async function deleteExercise(exerciseName) {
 // For plan exercises: match by date + sessionType + slotIndex.
 // For supplemental exercises: match by date + sessionType + supplemental flag.
 export async function removeExerciseHistoryEntry(exerciseName, { date, sessionType, slotIndex, supplemental }) {
-  const sk = `EXERCISE#${exerciseName.toLowerCase().replace(/\s+/g, '-')}`
+  const sk = exerciseSK(exerciseName)
   try {
     const response = await docClient.send(new GetCommand({
       TableName: TABLE,
@@ -392,7 +393,7 @@ export async function removeExerciseHistoryEntry(exerciseName, { date, sessionTy
 }
 
 export async function updateExerciseHistory(exerciseName, historyEntry) {
-  const sk = `EXERCISE#${exerciseName.toLowerCase().replace(/\s+/g, '-')}`
+  const sk = exerciseSK(exerciseName)
   try {
     const response = await docClient.send(new GetCommand({
       TableName: TABLE,

@@ -26,7 +26,10 @@ import { readFileSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb'
-import { DynamoDBDocumentClient, QueryCommand, PutCommand, GetCommand } from '@aws-sdk/lib-dynamodb'
+import { DynamoDBDocumentClient, QueryCommand, PutCommand, GetCommand, DeleteCommand } from '@aws-sdk/lib-dynamodb'
+
+// Mirror of frontend/src/lib/exerciseKey.js — keep in sync.
+const exerciseSK = name => `EXERCISE#${name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
@@ -80,19 +83,28 @@ async function fixProgramSubs(sessionType, slotId, replacements) {
 // --- 2. Add missing library entries ---
 
 async function ensureLibraryEntry(name, entry) {
-  const existing = await db.send(new GetCommand({
-    TableName: TABLE,
-    Key: { PK: 'EXERCISE_LIB', SK: `EXERCISE#${name}` },
-  }))
+  const sk = exerciseSK(name)
+
+  // Clean up any orphan written under a raw (un-normalized) SK by an earlier run.
+  const rawSK = `EXERCISE#${name}`
+  if (rawSK !== sk) {
+    const orphan = await db.send(new GetCommand({ TableName: TABLE, Key: { PK: 'EXERCISE_LIB', SK: rawSK } }))
+    if (orphan.Item) {
+      await db.send(new DeleteCommand({ TableName: TABLE, Key: { PK: 'EXERCISE_LIB', SK: rawSK } }))
+      console.log(`  ✓ Removed orphan raw-SK entry: ${rawSK}`)
+    }
+  }
+
+  const existing = await db.send(new GetCommand({ TableName: TABLE, Key: { PK: 'EXERCISE_LIB', SK: sk } }))
   if (existing.Item) {
-    console.log(`  ✓ ${name} already exists, skipping`)
+    console.log(`  ✓ ${name} already exists at ${sk}, skipping`)
     return
   }
   await db.send(new PutCommand({
     TableName: TABLE,
-    Item: { PK: 'EXERCISE_LIB', SK: `EXERCISE#${name}`, name, ...entry, history: [] },
+    Item: { PK: 'EXERCISE_LIB', SK: sk, name, ...entry, history: [] },
   }))
-  console.log(`  ✓ Created library entry: ${name}`)
+  console.log(`  ✓ Created library entry: ${name} (${sk})`)
 }
 
 // --- Main ---
