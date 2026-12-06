@@ -14,6 +14,16 @@
 - Destructive actions: red border/text (`color: #dc2626; border: 1px solid #dc2626`)
 - All tappable elements: `min-height: 44px` for iOS tap targets; `-webkit-tap-highlight-color: transparent`
 
+## Edit & Save Flows
+
+- **Page-level edit/save actions go at the bottom** of the page content, full-width, and static (never sticky/fixed). The ActiveSession manual Save is the canonical example.
+- **Co-locate entry and exit.** An edit-mode trigger (`Edit Session`, `Edit Workout`) and the control that ends it (`Save`/`Cancel`/`Done`) live in the same bottom action zone — never put the trigger at the top and the save at the bottom.
+- **Inline per-item edits** (list rows like tags or library exercises) confirm in place with square icon buttons (32–36px): `✓` to confirm (green `#16a34a` border/text), `×` to cancel. Do not mix an icon with a text label in the same inline action group.
+- **Per-field saves** (e.g. 5/3/1 training max) keep their `Save` inline next to the field they commit.
+- **`Save` vs `Done`:** use `Save` when the action commits pending edits; use `Done` only to leave an edit mode whose changes already persisted immediately. The label signals whether a write is pending.
+- **Append forms** with a single input (e.g. Log Weight) may use a domain verb (`Log`) instead of `Save`.
+- **Back navigation** from a page reachable via multiple entry points uses `← Back` with `navigate(-1)`; use a named target (`← Back to X`) only when the page has exactly one parent.
+
 ## Tags & Chips
 
 - User-defined tags use pill shape (`border-radius: 12px`) with color from the 11-color palette in `frontend/src/constants/tags.js`

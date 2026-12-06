@@ -126,11 +126,6 @@ export default function ManageWorkout() {
       <h2>Manage Workout</h2>
 
       <div className="mw-actions">
-        {!editMode ? (
-          <button className="mw-edit-btn" onClick={() => setEditMode(true)}>Edit Workout</button>
-        ) : (
-          <button className="mw-done-btn" onClick={() => { setEditMode(false); setEditingSubs(null) }}>Done Editing</button>
-        )}
         <button className="mw-nav-btn" onClick={() => navigate('/manage/tags')}>Manage Tags</button>
       </div>
 
@@ -233,6 +228,12 @@ export default function ManageWorkout() {
           </div>
         )
       })}
+
+      {!editMode ? (
+        <button className="mw-edit-btn" onClick={() => setEditMode(true)}>Edit Workout</button>
+      ) : (
+        <button className="mw-done-btn" onClick={() => { setEditMode(false); setEditingSubs(null) }}>Done Editing</button>
+      )}
 
       {editMode && (
         <div className="mw-sync-section">

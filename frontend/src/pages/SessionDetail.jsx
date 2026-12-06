@@ -178,10 +178,6 @@ export default function SessionDetail() {
         </div>
       )}
 
-      {!editing && (
-        <button className="edit-btn" onClick={startEditing}>Edit Session</button>
-      )}
-
       {exercises?.map((exercise, exIndex) => {
         const exConfig = config?.exercises.find(e => exercise.slotId ? e.slotId === exercise.slotId : e.name === exercise.name)
         const displayName = getDisplayName(exercise.swappedName || exercise.name, exerciseLibrary)
@@ -338,6 +334,10 @@ export default function SessionDetail() {
           </button>
           <button className="cancel-btn" onClick={cancelEditing}>Cancel</button>
         </div>
+      )}
+
+      {!editing && (
+        <button className="edit-btn" onClick={startEditing}>Edit Session</button>
       )}
 
       {!editing && (

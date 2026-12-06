@@ -110,32 +110,30 @@
   gap: 0.5rem;
 }
 
-.mt-save-btn {
-  padding: 0.45rem 1rem;
-  min-height: 36px;
-  border: 2px solid #111;
-  background: #111;
-  color: #fff;
+.mt-save-btn,
+.mt-cancel-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ccc;
   border-radius: 4px;
-  font-size: 0.85rem;
+  background: none;
+  color: #1a1a1a;
+  font-size: 1.2rem;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   -webkit-tap-highlight-color: transparent;
+}
+
+.mt-save-btn {
+  color: #16a34a;
+  border-color: #16a34a;
 }
 
 .mt-save-btn:disabled {
   opacity: 0.4;
-}
-
-.mt-cancel-btn {
-  padding: 0.45rem 1rem;
-  min-height: 36px;
-  border: 2px solid #ddd;
-  background: #fff;
-  color: #111;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .mt-add-row {

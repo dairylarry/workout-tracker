@@ -111,7 +111,7 @@ export default function ManageTags() {
                     ✓
                   </button>
                   <button className="mt-cancel-btn" onClick={() => setEditingId(null)}>
-                    Cancel
+                    ×
                   </button>
                 </div>
               </div>

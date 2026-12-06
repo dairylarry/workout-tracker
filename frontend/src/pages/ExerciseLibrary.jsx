@@ -136,7 +136,7 @@ export default function ExerciseLibrary() {
 
   return (
     <div className="manage-workout">
-      <button className="back" onClick={() => navigate('/manage')}>← Back to Manage Workout</button>
+      <button className="back" onClick={() => navigate(-1)}>← Back</button>
       <h2>Exercise Library</h2>
       <p className="mw-library-count">{exerciseLibrary.length} exercises</p>
 
