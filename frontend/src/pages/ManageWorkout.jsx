@@ -132,9 +132,6 @@ export default function ManageWorkout() {
           <button className="mw-done-btn" onClick={() => { setEditMode(false); setEditingSubs(null) }}>Done Editing</button>
         )}
         <button className="mw-nav-btn" onClick={() => navigate('/manage/tags')}>Manage Tags</button>
-        <button className="mw-nav-btn" onClick={() => navigate('/manage/library')}>
-          Exercise Library ({exerciseLibrary.length})
-        </button>
       </div>
 
       {SESSION_ORDER.map(sessionId => {
