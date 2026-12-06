@@ -46,7 +46,7 @@ export const PROGRAM = {
       exercises: [
         { slotId: 'ub-press',    name: 'Incline DB Press', sets: 4, repRange: [8, 12], rir: 2, rest: '90 sec', subs: ['Incline Barbell Press', 'Machine Incline Press'] },
         { slotId: 'ub-pullup',   name: 'Pull-Up', sets: 3, repRange: [8, 12], rir: 2, rest: '90 sec', subs: ['Lat Pulldown', 'Band-Assisted Pull-Up'] },
-        { slotId: 'ub-row',      name: 'Machine Chest-Supported Row', sets: 3, repRange: [8, 12], rir: 2, rest: '90 sec', subs: ['T-Bar Row', 'Chest-Supported DB Row', 'Single-Arm DB Row'] },
+        { slotId: 'ub-row',      name: 'Machine Chest-Supported Row', sets: 3, repRange: [8, 12], rir: 2, rest: '90 sec', subs: ['t-bar-row-1790353668642', 'Chest-Supported DB Row', 'Single-Arm DB Row'] },
         { slotId: 'ub-fly',      name: 'Incline Cable Fly', sets: 3, repRange: [10, 12], rir: 1, rest: '60 sec', subs: ['Incline DB Fly', 'Pec Deck', 'Flat Cable Fly', 'Decline Cable Fly'] },
         { slotId: 'ub-facepull', name: 'Cable Face Pull', sets: 3, repRange: [12, 15], rir: 1, rest: '60 sec', superset: 'A', subs: ['Rear Delt Fly', 'Reverse Cable Crossover', 'Lying DB Reverse Fly'] },
         { slotId: 'ub-lateral',  name: 'Cable Lateral Raise', sets: 4, repRange: [12, 20], rir: 1, rest: '60 sec', superset: 'A', subs: ['DB Lateral Raise', 'Incline Dumbbell Y Raise', 'Machine Lateral Raise'] },

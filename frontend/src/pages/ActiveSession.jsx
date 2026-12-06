@@ -4,6 +4,7 @@ import { useProgram } from '../context/ProgramContext'
 import NoteRenderer from '../components/NoteRenderer'
 import { getSession, putSession, updateSessionExercises, updateSessionField, getRecentSessions, get531Config, updateExerciseHistory, removeExerciseHistoryEntry, getTags, putTags } from '../lib/dynamodb'
 import { getSetsForWeek, getDeloadSets, getTMTestSets, WEEK_LABELS } from '../lib/fiveThreeOne'
+import { getRangeRir } from '../lib/exerciseRanges'
 import { EXERCISE_FAMILIES } from '../constants/exerciseEnums'
 import { getDisplayName, enrichExercise } from '../constants/exercises'
 import { DEFAULT_TAGS, resolveSessionTags, resolveHistoryTags } from '../constants/tags'
@@ -82,21 +83,6 @@ import { checkProgression } from '../lib/progression'
 //   2. Object sub with embedded range → sub's own range/rir
 //   3. Plain string sub → library defaultRepRange, rir inherited from parent slot
 //   4. Fallback → null (skip bump tag)
-function getRangeRir(name, exConfig, library) {
-  if (!name) return { repRange: null, rir: null }
-  if (exConfig && name === exConfig.name) {
-    return { repRange: exConfig.repRange, rir: exConfig.rir }
-  }
-  const objSub = exConfig?.subs?.find(s => typeof s === 'object' && s.name === name)
-  if (objSub) {
-    return { repRange: objSub.repRange, rir: objSub.rir }
-  }
-  const libEntry = library?.find(e => e.name === name)
-  if (libEntry?.defaultRepRange) {
-    return { repRange: libEntry.defaultRepRange, rir: exConfig?.rir ?? null }
-  }
-  return { repRange: null, rir: null }
-}
 
 export default function ActiveSession() {
   const { sessionType, date } = useParams()
