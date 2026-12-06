@@ -32,7 +32,7 @@ export const PROGRAM = {
       day: 'Thursday',
       focus: 'Hypertrophy',
       exercises: [
-        { slotId: 'lb-squat',   name: 'Hack Squat', sets: 3, repRange: [8, 12], rir: 2, rest: '2 min', subs: ['Pendulum Squat', 'Belt Squat', 'Front Squat', 'Goblet Squat'] },
+        { slotId: 'lb-squat',   name: 'Hack Squat', sets: 3, repRange: [8, 12], rir: 2, rest: '2 min', subs: ['Pendulum Squat', 'belt-squat-1790256351080', 'Front Squat', 'Goblet Squat'] },
         { slotId: 'lb-legcurl', name: 'Seated Leg Curl', sets: 3, repRange: [10, 12], rir: 1, rest: '90 sec', subs: ['Lying Leg Curl', { name: 'Nordic Curl', sets: 2, repRange: [5, 8], rir: 2 }, { name: 'Glute Ham Raise', sets: 2, repRange: [5, 8], rir: 2 }] },
         { slotId: 'lb-rdl',     name: 'Single-Leg Romanian Deadlift', sets: 2, repRange: [8, 10], rir: 2, rest: '90 sec', perSide: true, subs: ['DB Single-Leg RDL', 'KB Single-Leg RDL'] },
         { slotId: 'lb-legext',  name: 'Leg Extension', sets: 3, repRange: [10, 12], rir: 1, rest: '60 sec', superset: 'A', subs: ['Cable Leg Extension'] },
