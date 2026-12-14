@@ -2,6 +2,8 @@ import { DynamoDBClient } from '@aws-sdk/client-dynamodb'
 import { DynamoDBDocumentClient, GetCommand, PutCommand, UpdateCommand, QueryCommand, DeleteCommand } from '@aws-sdk/lib-dynamodb'
 import { cacheSession, getCachedSession, cacheSessions, getCachedSessions, queueWrite } from './offlineCache'
 import { exerciseSK } from './exerciseKey'
+import { DEFAULT_WORKOUT_ID, generateWorkoutId, cloneDays, slugify } from './workouts'
+import { TAG_COLORS } from '../constants/tags'
 
 const client = new DynamoDBClient({
   region: import.meta.env.VITE_AWS_REGION,
@@ -295,6 +297,154 @@ export async function updateSessionTypeSubs(sessionTypeId, exerciseName, subs) {
     return { ...ex, subs }
   })
   await putSessionType(sessionTypeId, { ...current, exercises, PK: undefined, SK: undefined })
+}
+
+// --- Workouts ---
+//
+// A "workout" is a named collection of day templates. Days live under
+// PK=PROGRAM#<workoutId> (same scheme the original program uses). Because we cannot
+// Scan, a single registry record (APP_STATE/WORKOUTS) holds the list of workout
+// metadata so the UI can list workouts and resolve chips in one read. The active
+// workout is a pointer record. See docs/add-workouts.md.
+
+const APP_STATE_PK = 'APP_STATE'
+
+function workoutPK(workoutId) {
+  return `PROGRAM#${workoutId}`
+}
+
+export async function getActiveWorkoutId() {
+  try {
+    const res = await docClient.send(new GetCommand({
+      TableName: TABLE,
+      Key: { PK: APP_STATE_PK, SK: 'ACTIVE_WORKOUT' },
+    }))
+    return res.Item?.workoutId || DEFAULT_WORKOUT_ID
+  } catch (e) {
+    console.warn('Failed to load active workout:', e.message)
+    return DEFAULT_WORKOUT_ID
+  }
+}
+
+export async function setActiveWorkout(workoutId) {
+  try {
+    await docClient.send(new PutCommand({
+      TableName: TABLE,
+      Item: { PK: APP_STATE_PK, SK: 'ACTIVE_WORKOUT', workoutId },
+    }))
+  } catch (e) {
+    console.warn('Failed to set active workout:', e.message)
+  }
+}
+
+// The workout registry: one record listing every workout's metadata.
+export async function getWorkoutRegistry() {
+  try {
+    const res = await docClient.send(new GetCommand({
+      TableName: TABLE,
+      Key: { PK: APP_STATE_PK, SK: 'WORKOUTS' },
+    }))
+    return res.Item?.workouts || []
+  } catch (e) {
+    console.warn('Failed to load workout registry:', e.message)
+    return []
+  }
+}
+
+async function putWorkoutRegistry(workouts) {
+  await docClient.send(new PutCommand({
+    TableName: TABLE,
+    Item: { PK: APP_STATE_PK, SK: 'WORKOUTS', workouts },
+  }))
+}
+
+// Merge a workout's metadata into the registry (create or update in place).
+export async function upsertWorkoutMeta(meta) {
+  const registry = await getWorkoutRegistry()
+  const i = registry.findIndex(w => w.workoutId === meta.workoutId)
+  if (i === -1) registry.push(meta)
+  else registry[i] = { ...registry[i], ...meta }
+  await putWorkoutRegistry(registry)
+}
+
+// List workouts (excludes soft-deleted unless asked).
+export async function getWorkouts({ includeDeleted = false } = {}) {
+  const registry = await getWorkoutRegistry()
+  return includeDeleted ? registry : registry.filter(w => !w.deleted)
+}
+
+// A workout's day templates, in dayOrder (falls back to query order).
+export async function getWorkoutDays(workoutId) {
+  const res = await docClient.send(new QueryCommand({
+    TableName: TABLE,
+    KeyConditionExpression: 'PK = :pk AND begins_with(SK, :prefix)',
+    ExpressionAttributeValues: { ':pk': workoutPK(workoutId), ':prefix': 'SESSION_TYPE#' },
+  }))
+  const days = (res.Items || []).map(({ PK, SK, ...data }) => ({
+    dayId: data.dayId || SK.replace('SESSION_TYPE#', ''),
+    ...data,
+  }))
+  const meta = (await getWorkoutRegistry()).find(w => w.workoutId === workoutId)
+  const order = meta?.dayOrder
+  if (!order) return days
+  const byId = new Map(days.map(d => [d.dayId, d]))
+  const ordered = order.map(id => byId.get(id)).filter(Boolean)
+  // Append any day not listed in dayOrder (robustness against drift).
+  for (const d of days) if (!order.includes(d.dayId)) ordered.push(d)
+  return ordered
+}
+
+export async function putWorkoutDay(workoutId, dayId, data) {
+  const { PK, SK, ...clean } = data
+  await docClient.send(new PutCommand({
+    TableName: TABLE,
+    Item: { PK: workoutPK(workoutId), SK: `SESSION_TYPE#${dayId}`, dayId, ...clean },
+  }))
+}
+
+export async function deleteWorkoutDay(workoutId, dayId) {
+  await docClient.send(new DeleteCommand({
+    TableName: TABLE,
+    Key: { PK: workoutPK(workoutId), SK: `SESSION_TYPE#${dayId}` },
+  }))
+}
+
+export async function setDayOrder(workoutId, dayOrder) {
+  await upsertWorkoutMeta({ workoutId, dayOrder })
+}
+
+// Create a workout from day templates. Days without a dayId get a fresh unique one.
+export async function createWorkout({ name, description = '', color, days = [] }) {
+  const workoutId = generateWorkoutId(name)
+  const now = Date.now()
+  const existingCount = (await getWorkoutRegistry()).length
+  const dayOrder = []
+  for (let i = 0; i < days.length; i++) {
+    const d = days[i]
+    const dayId = d.dayId || `${slugify(d.name)}-${now}-${i}`
+    dayOrder.push(dayId)
+    await putWorkoutDay(workoutId, dayId, { ...d, dayId: undefined })
+  }
+  await upsertWorkoutMeta({
+    workoutId,
+    name,
+    description,
+    color: color || TAG_COLORS[existingCount % TAG_COLORS.length],
+    dayOrder,
+    createdAt: new Date().toISOString().split('T')[0],
+  })
+  return workoutId
+}
+
+// Clone an existing workout's days into a brand-new workout (fresh day ids).
+export async function cloneWorkout(sourceWorkoutId, { name, description = '', color } = {}) {
+  const srcDays = await getWorkoutDays(sourceWorkoutId)
+  return createWorkout({ name, description, color, days: cloneDays(srcDays) })
+}
+
+// Soft-delete: hide from lists but keep meta + days + sessions so history/chips survive.
+export async function softDeleteWorkout(workoutId) {
+  await upsertWorkoutMeta({ workoutId, deleted: true })
 }
 
 // --- Exercise Library ---

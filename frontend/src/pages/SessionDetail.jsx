@@ -7,6 +7,7 @@ import { getDisplayName } from '../constants/exercises'
 import { WEEK_LABELS } from '../lib/fiveThreeOne'
 import NoteRenderer from '../components/NoteRenderer'
 import TagChip from '../components/TagChip'
+import WorkoutChip from '../components/WorkoutChip'
 import { DEFAULT_TAGS, resolveSessionTags } from '../constants/tags'
 import '../styles/SessionDetail.css'
 
@@ -156,11 +157,10 @@ export default function SessionDetail() {
       <h2>{config?.name || sessionType}</h2>
       <p className="detail-date">
         {date}
-        {!editing && displayTags.length > 0 && (
-          <span className="session-tags-display">
-            {displayTags.map(tag => <TagChip key={tag.id} tag={tag} />)}
-          </span>
-        )}
+        <span className="session-tags-display">
+          <WorkoutChip session={session} />
+          {!editing && displayTags.map(tag => <TagChip key={tag.id} tag={tag} />)}
+        </span>
       </p>
 
       {editing && allTags.filter(t => !t.deleted).length > 0 && (

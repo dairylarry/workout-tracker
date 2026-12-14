@@ -58,6 +58,20 @@ input, select, textarea {
   padding: 0.1rem 0.45rem;
 }
 
+/* Workout chip — system/default tag for which workout a session belongs to.
+   Outlined (vs the solid user-tag badge) so it reads as system, not user-created. */
+.workout-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  white-space: nowrap;
+}
+
 .session-meta {
   margin-bottom: 1rem;
 }

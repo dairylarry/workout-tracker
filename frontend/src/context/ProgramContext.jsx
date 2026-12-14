@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react'
-import { getAllSessionTypes, putSessionType, getExerciseLibrary, putExercise, getCoreRoutines, putCoreRoutine } from '../lib/dynamodb'
+import { getActiveWorkoutId, getWorkouts, getWorkoutDays, putSessionType, getExerciseLibrary, putExercise, getCoreRoutines, putCoreRoutine } from '../lib/dynamodb'
+import { DEFAULT_WORKOUT_ID } from '../lib/workouts'
 import { PROGRAM } from '../seeds/programConfigSeed'
 import { EXERCISE_SEED } from '../seeds/exerciseLibrarySeed'
 import { CORE_WORKOUT_SEED } from '../seeds/coreWorkoutLibrarySeed'
@@ -8,40 +9,48 @@ const ProgramContext = createContext(null)
 
 export function ProgramProvider({ children }) {
   const [program, setProgram] = useState(null)
+  const [workouts, setWorkouts] = useState([])
+  const [activeWorkoutId, setActiveWorkoutId] = useState(null)
   const [exerciseLibrary, setExerciseLibrary] = useState([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     async function load() {
       try {
-        const items = await getAllSessionTypes()
-        if (items.length > 0) {
-          // Build program from DynamoDB
-          const sessionTypes = {}
-          for (const item of items) {
-            const id = item.SK.replace('SESSION_TYPE#', '')
-            const { PK, SK, ...data } = item
-            sessionTypes[id] = data
-          }
+        const activeId = await getActiveWorkoutId()
+        const registry = await getWorkouts()
+        setWorkouts(registry)
+        setActiveWorkoutId(activeId)
+        const meta = registry.find(w => w.workoutId === activeId)
 
-          // Seed any session types present in the seed but missing from DynamoDB
-          const existingIds = new Set(Object.keys(sessionTypes))
-          const missingIds = Object.keys(PROGRAM.sessionTypes).filter(id => !existingIds.has(id))
-          if (missingIds.length > 0) {
-            console.log('Seeding missing session types:', missingIds)
-            for (const id of missingIds) {
-              await putSessionType(id, PROGRAM.sessionTypes[id])
-              sessionTypes[id] = PROGRAM.sessionTypes[id]
-            }
-          }
-
-          setProgram({ name: 'Fall 2026', sessionTypes })
-        } else {
-          // First load — seed from programConfig.js
-          console.log('No program config in DynamoDB — seeding from programConfig.js')
+        let days = await getWorkoutDays(activeId)
+        if (days.length === 0 && activeId === DEFAULT_WORKOUT_ID) {
+          // First load — seed the original program from programConfigSeed.js
+          console.log('No program config in DynamoDB — seeding from programConfigSeed.js')
           await seedFromConfig()
-          setProgram(PROGRAM)
+          days = await getWorkoutDays(activeId)
+        } else if (activeId === DEFAULT_WORKOUT_ID) {
+          // Seed any seed session types missing from DynamoDB (legacy behavior)
+          const existing = new Set(days.map(d => d.dayId))
+          const missing = Object.keys(PROGRAM.sessionTypes).filter(id => !existing.has(id))
+          for (const id of missing) {
+            await putSessionType(id, PROGRAM.sessionTypes[id])
+            days.push({ dayId: id, ...PROGRAM.sessionTypes[id] })
+          }
         }
+
+        const sessionTypes = {}
+        for (const d of days) {
+          const { dayId, ...data } = d
+          sessionTypes[dayId] = data
+        }
+        setProgram({
+          workoutId: activeId,
+          name: meta?.name || (activeId === DEFAULT_WORKOUT_ID ? 'Spring 2026' : activeId),
+          description: meta?.description || '',
+          dayOrder: meta?.dayOrder || days.map(d => d.dayId),
+          sessionTypes,
+        })
 
         // Load exercise library (seed if empty)
         let lib = await getExerciseLibrary()
@@ -61,7 +70,13 @@ export function ProgramProvider({ children }) {
       } catch (e) {
         console.error('Failed to load program config:', e)
         // Fallback to hardcoded config
-        setProgram(PROGRAM)
+        setProgram({
+          workoutId: DEFAULT_WORKOUT_ID,
+          name: 'Spring 2026',
+          description: '',
+          dayOrder: Object.keys(PROGRAM.sessionTypes),
+          sessionTypes: PROGRAM.sessionTypes,
+        })
       } finally {
         setLoading(false)
       }
@@ -84,7 +99,7 @@ export function ProgramProvider({ children }) {
   }
 
   return (
-    <ProgramContext.Provider value={{ program, exerciseLibrary, loading, updateProgram, refreshExerciseLibrary }}>
+    <ProgramContext.Provider value={{ program, workouts, activeWorkoutId, exerciseLibrary, loading, updateProgram, refreshExerciseLibrary }}>
       {children}
     </ProgramContext.Provider>
   )

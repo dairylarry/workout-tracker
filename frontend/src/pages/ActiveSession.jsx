@@ -324,6 +324,8 @@ export default function ActiveSession() {
             type: 'SESSION',
             sessionType,
             date,
+            workoutId: program.workoutId,
+            workoutName: program.name,
             startedAt: now,
             tags: [],
             exercises: initial,

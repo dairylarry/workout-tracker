@@ -1,10 +1,11 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { getAllSessionsForType, getTags, putTags } from '../lib/dynamodb'
+import { getAllSessionsForType, getTags, putTags, getWorkouts } from '../lib/dynamodb'
 import { useProgram } from '../context/ProgramContext'
 import { getDisplayName } from '../constants/exercises'
 import NoteRenderer from '../components/NoteRenderer'
 import TagChip from '../components/TagChip'
+import WorkoutChip from '../components/WorkoutChip'
 import { DEFAULT_TAGS, resolveSessionTags } from '../constants/tags'
 import '../styles/History.css'
 
@@ -54,8 +55,15 @@ export default function History() {
     if (!program) return
     async function load() {
       try {
+        // History spans every workout (incl. soft-deleted, so their sessions stay
+        // visible). Day ids come from each workout's dayOrder in the registry.
+        const allWorkouts = await getWorkouts({ includeDeleted: true })
+        const dayIds = new Set()
+        for (const w of allWorkouts) (w.dayOrder || []).forEach(id => dayIds.add(id))
+        Object.keys(program.sessionTypes).forEach(id => dayIds.add(id))
+
         const [results, tagsResult] = await Promise.all([
-          Promise.all(Object.keys(program.sessionTypes).map(type => getAllSessionsForType(type))),
+          Promise.all([...dayIds].map(id => getAllSessionsForType(id))),
           getTags(),
         ])
         const all = results.flat().filter(s => s.date).sort((a, b) => b.date.localeCompare(a.date))
@@ -312,6 +320,7 @@ export default function History() {
                       <span className="history-date">{formatDate(session.date)}</span>
                       <div className="history-card-top-right">
                         <span className="history-type">{config?.name || session.sessionType}</span>
+                        <WorkoutChip session={session} />
                         {(() => {
                           const tagObjs = resolveSessionTags(session)
                             .map(id => allTags.find(t => t.id === id))
