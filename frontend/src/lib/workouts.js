@@ -38,12 +38,13 @@ export function resolveWorkoutId(session, activeWorkoutId = DEFAULT_WORKOUT_ID) 
   return session?.workoutId || activeWorkoutId
 }
 
-// Resolve the workout chip label: denormalized name → meta lookup → id fallback.
-// Works even when the workout was soft-deleted (meta retained) or is fully gone.
+// Resolve the workout chip label: live workout name → denormalized name → id.
+// Live name first so a rename reflects on every session's chip; the denormalized
+// workoutName is the fallback for deleted/missing workouts (not in workoutsById).
 export function resolveWorkoutName(session, workoutsById) {
-  if (session?.workoutName) return session.workoutName
   const id = session?.workoutId
-  return workoutsById?.[id]?.name || id || ''
+  const live = id ? workoutsById?.[id]?.name : undefined
+  return live || session?.workoutName || id || ''
 }
 
 // Clone day templates with fresh, unique ids. The index suffix guarantees uniqueness

@@ -73,15 +73,16 @@ describe('resolveWorkoutId', () => {
 })
 
 describe('resolveWorkoutName (chip)', () => {
-  const byId = { spring2026: { name: 'Spring 2026' }, 'cut-2027': { name: 'Cut 2027', deleted: true } }
-  it('prefers the denormalized name', () => {
-    expect(resolveWorkoutName({ workoutName: 'Spring 2026', workoutId: 'spring2026' }, byId)).toBe('Spring 2026')
+  const byId = { spring2026: { name: 'Spring 2026' } }
+  it('prefers the live workout name so a rename reflects everywhere', () => {
+    // Session was stamped with an old name; the live registry name wins.
+    expect(resolveWorkoutName({ workoutName: 'Old Name', workoutId: 'spring2026' }, byId)).toBe('Spring 2026')
   })
-  it('looks up meta by id when no denormalized name', () => {
+  it('uses the live name when there is no denormalized name', () => {
     expect(resolveWorkoutName({ workoutId: 'spring2026' }, byId)).toBe('Spring 2026')
   })
-  it('still resolves a soft-deleted workout (meta retained)', () => {
-    expect(resolveWorkoutName({ workoutId: 'cut-2027' }, byId)).toBe('Cut 2027')
+  it('falls back to the denormalized name for a deleted workout (not in the map)', () => {
+    expect(resolveWorkoutName({ workoutId: 'cut-2027', workoutName: 'Cut 2027' }, byId)).toBe('Cut 2027')
   })
   it('falls back to the id, then empty, when nothing resolves', () => {
     expect(resolveWorkoutName({ workoutId: 'ghost' }, byId)).toBe('ghost')

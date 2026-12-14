@@ -172,6 +172,22 @@ Pure, unit-testable helpers (node env, like the existing `__tests__`):
 
 Follow the repo rule: only add tests for this feature's logic (not blanket coverage).
 
+## Implemented (v1.8.x)
+- Data layer, registry, active pointer, migration, backup script.
+- Active-workout-driven ProgramContext; Manage Workout + StartSession read `dayOrder`.
+- Workout chip on History + SessionDetail (live name, denorm fallback).
+- All Workouts screen: set active (inline confirm + resume-cache clear), duplicate
+  (clone), delete (soft), rename + description.
+- Day reorder (up/down arrows) in Manage Workout.
+
+## Deferred follow-ups
+- **Full from-scratch day & exercise editor in the UI** — adding/removing whole days
+  and assigning exercises to a new blank workout needs a sizable exercise-assignment
+  UI. For now, create a workout by **Duplicate + rename** (then edit as active), or via
+  the `create-workout.mjs` API script (supports a full day/exercise plan).
+- **Edit an inactive workout's days without activating it** — currently set it active,
+  then edit. (Scoped editor is a later refinement.)
+
 ## Out of scope / future
 - **5/3/1 per workout.** TMs stay global for now. Later: a per-workout checkbox
   "use 5/3/1 with current TMs". Must be addressed before a second 5/3/1 workout.

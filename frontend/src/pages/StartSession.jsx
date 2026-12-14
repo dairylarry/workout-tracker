@@ -2,33 +2,33 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getToday } from '../lib/date'
 import { getSession } from '../lib/dynamodb'
+import { useProgram } from '../context/ProgramContext'
 import '../styles/StartSession.css'
-
-const SESSION_TYPES = [
-  { id: 'lower-a',   label: 'Lower A',   day: 'Monday',   focus: 'Strength + Hypertrophy' },
-  { id: 'upper-a',   label: 'Upper A',   day: 'Tuesday',  focus: 'Strength + Hypertrophy' },
-  { id: 'lower-b',   label: 'Lower B',   day: 'Thursday', focus: 'Hypertrophy' },
-  { id: 'upper-b',   label: 'Upper B',   day: 'Friday',   focus: 'Hypertrophy' },
-  { id: 'upper-c',   label: 'Upper C',   day: 'Sunday',   focus: 'Arms + Delts' },
-]
 
 export default function StartSession() {
   const navigate = useNavigate()
   const today = getToday()
+  const { program } = useProgram()
   const [inProgress, setInProgress] = useState({})
 
+  const days = program
+    ? program.dayOrder.map(id => ({ id, ...program.sessionTypes[id] })).filter(d => d.name)
+    : []
+
   useEffect(() => {
+    if (!program) return
     async function checkToday() {
       const results = await Promise.all(
-        SESSION_TYPES.map(async s => {
-          const session = await getSession(s.id, today)
-          return [s.id, !!session]
+        days.map(async d => {
+          const session = await getSession(d.id, today)
+          return [d.id, !!session]
         })
       )
       setInProgress(Object.fromEntries(results))
     }
     checkToday()
-  }, [today])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [today, program])
 
   function handleSelect(sessionId) {
     navigate(`/session/${sessionId}/${today}`)
@@ -39,13 +39,13 @@ export default function StartSession() {
       <button className="back" onClick={() => navigate('/')}>← Back</button>
       <h2>Start / Resume Session</h2>
       <div className="session-list">
-        {SESSION_TYPES.map(s => (
-          <button key={s.id} className="session-card" onClick={() => handleSelect(s.id)}>
+        {days.map(d => (
+          <button key={d.id} className="session-card" onClick={() => handleSelect(d.id)}>
             <div className="session-card-top">
-              <span className="session-label">{s.label}</span>
-              {inProgress[s.id] && <span className="in-progress-badge">In progress</span>}
+              <span className="session-label">{d.name}</span>
+              {inProgress[d.id] && <span className="in-progress-badge">In progress</span>}
             </div>
-            <span className="session-meta">{s.day} · {s.focus}</span>
+            <span className="session-meta">{[d.day, d.focus].filter(Boolean).join(' · ')}</span>
           </button>
         ))}
       </div>

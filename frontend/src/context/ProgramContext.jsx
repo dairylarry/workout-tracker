@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
-import { getActiveWorkoutId, getWorkouts, getWorkoutDays, putSessionType, getExerciseLibrary, putExercise, getCoreRoutines, putCoreRoutine } from '../lib/dynamodb'
+import { getActiveWorkoutId, setActiveWorkout, getWorkouts, getWorkoutDays, setDayOrder, upsertWorkoutMeta, putSessionType, getExerciseLibrary, putExercise, getCoreRoutines, putCoreRoutine } from '../lib/dynamodb'
 import { DEFAULT_WORKOUT_ID } from '../lib/workouts'
 import { PROGRAM } from '../seeds/programConfigSeed'
 import { EXERCISE_SEED } from '../seeds/exerciseLibrarySeed'
@@ -14,43 +14,48 @@ export function ProgramProvider({ children }) {
   const [exerciseLibrary, setExerciseLibrary] = useState([])
   const [loading, setLoading] = useState(true)
 
+  // Loads the active workout + registry into state. Reused on mount and on switch.
+  async function loadProgramState() {
+    const activeId = await getActiveWorkoutId()
+    const registry = await getWorkouts()
+    setWorkouts(registry)
+    setActiveWorkoutId(activeId)
+    const meta = registry.find(w => w.workoutId === activeId)
+
+    let days = await getWorkoutDays(activeId)
+    if (days.length === 0 && activeId === DEFAULT_WORKOUT_ID) {
+      // First load — seed the original program from programConfigSeed.js
+      console.log('No program config in DynamoDB — seeding from programConfigSeed.js')
+      await seedFromConfig()
+      days = await getWorkoutDays(activeId)
+    } else if (activeId === DEFAULT_WORKOUT_ID) {
+      // Seed any seed session types missing from DynamoDB (legacy behavior)
+      const existing = new Set(days.map(d => d.dayId))
+      const missing = Object.keys(PROGRAM.sessionTypes).filter(id => !existing.has(id))
+      for (const id of missing) {
+        await putSessionType(id, PROGRAM.sessionTypes[id])
+        days.push({ dayId: id, ...PROGRAM.sessionTypes[id] })
+      }
+    }
+
+    const sessionTypes = {}
+    for (const d of days) {
+      const { dayId, ...data } = d
+      sessionTypes[dayId] = data
+    }
+    setProgram({
+      workoutId: activeId,
+      name: meta?.name || (activeId === DEFAULT_WORKOUT_ID ? 'Spring 2026' : activeId),
+      description: meta?.description || '',
+      dayOrder: meta?.dayOrder || days.map(d => d.dayId),
+      sessionTypes,
+    })
+  }
+
   useEffect(() => {
     async function load() {
       try {
-        const activeId = await getActiveWorkoutId()
-        const registry = await getWorkouts()
-        setWorkouts(registry)
-        setActiveWorkoutId(activeId)
-        const meta = registry.find(w => w.workoutId === activeId)
-
-        let days = await getWorkoutDays(activeId)
-        if (days.length === 0 && activeId === DEFAULT_WORKOUT_ID) {
-          // First load — seed the original program from programConfigSeed.js
-          console.log('No program config in DynamoDB — seeding from programConfigSeed.js')
-          await seedFromConfig()
-          days = await getWorkoutDays(activeId)
-        } else if (activeId === DEFAULT_WORKOUT_ID) {
-          // Seed any seed session types missing from DynamoDB (legacy behavior)
-          const existing = new Set(days.map(d => d.dayId))
-          const missing = Object.keys(PROGRAM.sessionTypes).filter(id => !existing.has(id))
-          for (const id of missing) {
-            await putSessionType(id, PROGRAM.sessionTypes[id])
-            days.push({ dayId: id, ...PROGRAM.sessionTypes[id] })
-          }
-        }
-
-        const sessionTypes = {}
-        for (const d of days) {
-          const { dayId, ...data } = d
-          sessionTypes[dayId] = data
-        }
-        setProgram({
-          workoutId: activeId,
-          name: meta?.name || (activeId === DEFAULT_WORKOUT_ID ? 'Spring 2026' : activeId),
-          description: meta?.description || '',
-          dayOrder: meta?.dayOrder || days.map(d => d.dayId),
-          sessionTypes,
-        })
+        await loadProgramState()
 
         // Load exercise library (seed if empty)
         let lib = await getExerciseLibrary()
@@ -82,7 +87,39 @@ export function ProgramProvider({ children }) {
       }
     }
     load()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // Switch the active workout: update the pointer, clear the stale resume cache so a
+  // resume from the previous workout's day isn't offered, then reload program state.
+  async function switchActiveWorkout(workoutId) {
+    await setActiveWorkout(workoutId)
+    try { localStorage.removeItem('resume-session-cache') } catch { /* ignore */ }
+    await loadProgramState()
+  }
+
+  async function refreshWorkouts() {
+    setWorkouts(await getWorkouts())
+  }
+
+  // Persist a new day order for the active workout and reflect it in state.
+  async function updateDayOrder(newOrder) {
+    const workoutId = program?.workoutId
+    if (!workoutId) return
+    setProgram(prev => ({ ...prev, dayOrder: newOrder }))
+    setWorkouts(prev => prev.map(w => w.workoutId === workoutId ? { ...w, dayOrder: newOrder } : w))
+    await setDayOrder(workoutId, newOrder)
+  }
+
+  // Rename / re-describe a workout. Updates the registry, the list, and (if it is the
+  // active workout) the live program name/description.
+  async function renameWorkout(workoutId, { name, description }) {
+    await upsertWorkoutMeta({ workoutId, name, description })
+    setWorkouts(prev => prev.map(w => w.workoutId === workoutId ? { ...w, name, description } : w))
+    if (program?.workoutId === workoutId) {
+      setProgram(prev => ({ ...prev, name, description }))
+    }
+  }
 
   function updateProgram(sessionTypeId, updatedSessionType) {
     setProgram(prev => ({
@@ -99,7 +136,7 @@ export function ProgramProvider({ children }) {
   }
 
   return (
-    <ProgramContext.Provider value={{ program, workouts, activeWorkoutId, exerciseLibrary, loading, updateProgram, refreshExerciseLibrary }}>
+    <ProgramContext.Provider value={{ program, workouts, activeWorkoutId, exerciseLibrary, loading, updateProgram, refreshExerciseLibrary, switchActiveWorkout, refreshWorkouts, updateDayOrder, renameWorkout }}>
       {children}
     </ProgramContext.Provider>
   )

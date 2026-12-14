@@ -26,3 +26,8 @@
 ## Data & CSS
 - **Guard against missing fields** — DynamoDB records from older writes may lack fields; always use `?.` and `|| ''` fallbacks in sorts and filters
 - **CSS specificity** — component-level styles override global rules; account for this when writing shared styles
+
+## Backups & DynamoDB scripts
+- **Back up before risky data changes** — run `node scripts/backup-db.mjs`; it dumps every DynamoDB item to `exports/backup-<timestamp>.json` (gitignored, durable). Restore by re-`put`ting the `items` from that JSON.
+- The table (`workout-tracker-db`) **cannot be `Scan`ned** (IAM denies it, and the AWS creds live in the browser, so least-privilege is intentional). Enumerate via known partition keys instead — see `backup-db.mjs` for the full list.
+- Maintenance scripts read AWS creds from `frontend/.env.local`; run them as `node scripts/<name>.mjs` (never echo the creds). Key ones: `migrate-workouts`, `create-workout`, `delete-workout-day`, `backup-db`, `sync-exercise-library`, `export-csv`.

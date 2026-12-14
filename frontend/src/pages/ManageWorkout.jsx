@@ -6,8 +6,6 @@ import { reseedExerciseLibraryMetaOnly } from '../seeds/reseed'
 import { getDisplayName } from '../constants/exercises'
 import '../styles/ManageWorkout.css'
 
-const SESSION_ORDER = ['lower-a', 'upper-a', 'lower-b', 'upper-b', 'upper-c']
-
 // Exercises with reduced sets on 5-day weeks. Value = sets to subtract.
 const FIVE_DAY_REDUCTIONS = {
   'upper-a': { 'EZ Bar Skullcrusher': 1, 'EZ Bar Curl': 1 },
@@ -17,7 +15,7 @@ const MUSCLE_GROUPS = ['quads', 'hamstrings', 'glutes', 'calves', 'chest', 'back
 
 export default function ManageWorkout() {
   const navigate = useNavigate()
-  const { program, exerciseLibrary, updateProgram } = useProgram()
+  const { program, exerciseLibrary, updateProgram, updateDayOrder } = useProgram()
   const [editMode, setEditMode] = useState(false)
   const [editingSubs, setEditingSubs] = useState(null) // { sessionId, exerciseName }
   const [subFilter, setSubFilter] = useState('')
@@ -27,6 +25,14 @@ export default function ManageWorkout() {
   const [syncCoreStatus, setSyncCoreStatus] = useState(null) // null | 'syncing' | 'done' | 'error'
 
   if (!program) return <div className="manage-workout"><p>Loading...</p></div>
+
+  function moveDay(index, dir) {
+    const order = [...program.dayOrder]
+    const target = index + dir
+    if (target < 0 || target >= order.length) return
+    ;[order[index], order[target]] = [order[target], order[index]]
+    updateDayOrder(order)
+  }
 
   async function handleRemoveSub(sessionId, exerciseName, subToRemove) {
     const session = program.sessionTypes[sessionId]
@@ -123,19 +129,32 @@ export default function ManageWorkout() {
   return (
     <div className="manage-workout">
       <button className="back" onClick={() => navigate('/')}>← Back</button>
-      <h2>Manage Workout</h2>
+      <div className="mw-active-header">
+        <h2>Manage Workout</h2>
+        <button className="mw-all-workouts-link" onClick={() => navigate('/manage/workouts')}>
+          {program.name} · All Workouts →
+        </button>
+      </div>
 
       <div className="mw-actions">
         <button className="mw-nav-btn" onClick={() => navigate('/manage/tags')}>Manage Tags</button>
       </div>
 
-      {SESSION_ORDER.map(sessionId => {
+      {program.dayOrder.map((sessionId, dayIndex) => {
         const session = program.sessionTypes[sessionId]
         if (!session) return null
 
         return (
           <div key={sessionId} className="mw-session">
-            <h3>{session.name} <span className="mw-day">{session.day} · {session.focus}</span></h3>
+            <h3>
+              {editMode && (
+                <span className="mw-day-reorder">
+                  <button className="mw-reorder-btn" disabled={dayIndex === 0} onClick={() => moveDay(dayIndex, -1)} aria-label="Move day up">▲</button>
+                  <button className="mw-reorder-btn" disabled={dayIndex === program.dayOrder.length - 1} onClick={() => moveDay(dayIndex, 1)} aria-label="Move day down">▼</button>
+                </span>
+              )}
+              {session.name} <span className="mw-day">{[session.day, session.focus].filter(Boolean).join(' · ')}</span>
+            </h3>
 
             {session.exercises.map(ex => {
               const isEditing = editingSubs?.sessionId === sessionId && editingSubs?.exerciseName === ex.name
