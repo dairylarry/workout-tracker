@@ -13,6 +13,7 @@ import LogWeight from './pages/LogWeight'
 import FiveThreeOneConfig from './pages/FiveThreeOneConfig'
 import ManageWorkout from './pages/ManageWorkout'
 import ManageWorkouts from './pages/ManageWorkouts'
+import SyncOptions from './pages/SyncOptions'
 import ManageTags from './pages/ManageTags'
 import ExerciseLibrary from './pages/ExerciseLibrary'
 import AudioTest from './pages/AudioTest'
@@ -42,6 +43,7 @@ export default function App() {
         <Route path="/531" element={<FiveThreeOneConfig />} />
         <Route path="/manage" element={<ManageWorkout />} />
         <Route path="/manage/workouts" element={<ManageWorkouts />} />
+        <Route path="/sync" element={<SyncOptions />} />
         <Route path="/manage/tags" element={<ManageTags />} />
         <Route path="/manage/library" element={<ExerciseLibrary />} />
         <Route path="/audio-test" element={<AudioTest />} />

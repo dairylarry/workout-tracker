@@ -304,6 +304,13 @@
   color: #666;
 }
 
+.history-card-top-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
 .history-card-top-right {
   display: flex;
   flex-direction: column;

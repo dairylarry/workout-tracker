@@ -16,7 +16,7 @@
 
 ## Edit & Save Flows
 
-- **Page-level edit/save actions go at the bottom** of the page content, full-width, and static (never sticky/fixed). The ActiveSession manual Save is the canonical example.
+- **Page-level edit/save actions go at the bottom** of the page content, full-width, and static (never sticky/fixed). The ActiveSession manual Save is the canonical example. Exception: **Manage Workout** places its Edit/Done toggle at the **top** (in the actions row) — it's the longest editable page, so entering edit mode shouldn't require scrolling past every day.
 - **Co-locate entry and exit.** An edit-mode trigger (`Edit Session`, `Edit Workout`) and the control that ends it (`Save`/`Cancel`/`Done`) live in the same bottom action zone — never put the trigger at the top and the save at the bottom.
 - **Inline per-item edits** (list rows like tags or library exercises) confirm in place with square icon buttons (32–36px): `✓` to confirm (green `#16a34a` border/text), `×` to cancel. Do not mix an icon with a text label in the same inline action group.
 - **Per-field saves** (e.g. 5/3/1 training max) keep their `Save` inline next to the field they commit.

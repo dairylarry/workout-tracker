@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useProgram, seedFromConfig, seedCoreRoutines } from '../context/ProgramContext'
+import { useProgram } from '../context/ProgramContext'
 import { putSessionType } from '../lib/dynamodb'
-import { reseedExerciseLibraryMetaOnly } from '../seeds/reseed'
 import { getDisplayName } from '../constants/exercises'
 import '../styles/ManageWorkout.css'
 
@@ -20,9 +19,6 @@ export default function ManageWorkout() {
   const [editingSubs, setEditingSubs] = useState(null) // { sessionId, exerciseName }
   const [subFilter, setSubFilter] = useState('')
   const [subFamilyFilter, setSubFamilyFilter] = useState('')
-  const [syncLibStatus, setSyncLibStatus] = useState(null) // null | 'syncing' | 'done' | 'error'
-  const [syncConfigStatus, setSyncConfigStatus] = useState(null) // null | 'confirm' | 'syncing' | 'done' | 'error'
-  const [syncCoreStatus, setSyncCoreStatus] = useState(null) // null | 'syncing' | 'done' | 'error'
 
   if (!program) return <div className="manage-workout"><p>Loading...</p></div>
 
@@ -68,45 +64,6 @@ export default function ManageWorkout() {
     setEditingSubs(null)
   }
 
-  async function handleSyncLibrary() {
-    setSyncLibStatus('syncing')
-    try {
-      await reseedExerciseLibraryMetaOnly()
-      setSyncLibStatus('done')
-      setTimeout(() => setSyncLibStatus(null), 2000)
-    } catch (e) {
-      console.error('Sync exercise library failed:', e)
-      setSyncLibStatus('error')
-      setTimeout(() => setSyncLibStatus(null), 3000)
-    }
-  }
-
-  async function handleSyncCoreRoutines() {
-    setSyncCoreStatus('syncing')
-    try {
-      await seedCoreRoutines()
-      setSyncCoreStatus('done')
-      setTimeout(() => setSyncCoreStatus(null), 2000)
-    } catch (e) {
-      console.error('Sync core routines failed:', e)
-      setSyncCoreStatus('error')
-      setTimeout(() => setSyncCoreStatus(null), 3000)
-    }
-  }
-
-  async function handleSyncConfig() {
-    setSyncConfigStatus('syncing')
-    try {
-      await seedFromConfig()
-      setSyncConfigStatus('done')
-      setTimeout(() => setSyncConfigStatus(null), 2000)
-    } catch (e) {
-      console.error('Sync program config failed:', e)
-      setSyncConfigStatus('error')
-      setTimeout(() => setSyncConfigStatus(null), 3000)
-    }
-  }
-
   // Filter exercise library for sub picker
   function getFilteredLibrary(exerciseName) {
     const muscleFiltered = exerciseLibrary
@@ -137,6 +94,11 @@ export default function ManageWorkout() {
       </div>
 
       <div className="mw-actions">
+        {!editMode ? (
+          <button className="mw-edit-btn" onClick={() => setEditMode(true)}>Edit Workout</button>
+        ) : (
+          <button className="mw-done-btn" onClick={() => { setEditMode(false); setEditingSubs(null) }}>Done Editing</button>
+        )}
         <button className="mw-nav-btn" onClick={() => navigate('/manage/tags')}>Manage Tags</button>
       </div>
 
@@ -247,48 +209,6 @@ export default function ManageWorkout() {
           </div>
         )
       })}
-
-      {!editMode ? (
-        <button className="mw-edit-btn" onClick={() => setEditMode(true)}>Edit Workout</button>
-      ) : (
-        <button className="mw-done-btn" onClick={() => { setEditMode(false); setEditingSubs(null) }}>Done Editing</button>
-      )}
-
-      {editMode && (
-        <div className="mw-sync-section">
-          <button
-            className="mw-sync-btn"
-            onClick={handleSyncLibrary}
-            disabled={syncLibStatus === 'syncing'}
-          >
-            {syncLibStatus === 'syncing' ? 'Syncing...' : syncLibStatus === 'done' ? 'Synced' : syncLibStatus === 'error' ? 'Failed — retry' : 'Sync Exercise Library'}
-          </button>
-          {syncConfigStatus === 'confirm' ? (
-            <div className="mw-sync-confirm">
-              <p className="mw-sync-warning">This will reset all subs to defaults from the seed config.</p>
-              <div className="mw-sync-confirm-actions">
-                <button className="mw-confirm-yes" onClick={() => { setSyncConfigStatus(null); handleSyncConfig() }}>Confirm</button>
-                <button className="mw-confirm-no" onClick={() => setSyncConfigStatus(null)}>Cancel</button>
-              </div>
-            </div>
-          ) : (
-            <button
-              className="mw-sync-btn"
-              onClick={() => setSyncConfigStatus('confirm')}
-              disabled={syncConfigStatus === 'syncing'}
-            >
-              {syncConfigStatus === 'syncing' ? 'Syncing...' : syncConfigStatus === 'done' ? 'Synced' : syncConfigStatus === 'error' ? 'Failed — retry' : 'Sync Program Config'}
-            </button>
-          )}
-          <button
-            className="mw-sync-btn"
-            onClick={handleSyncCoreRoutines}
-            disabled={syncCoreStatus === 'syncing'}
-          >
-            {syncCoreStatus === 'syncing' ? 'Syncing...' : syncCoreStatus === 'done' ? 'Synced' : syncCoreStatus === 'error' ? 'Failed — retry' : 'Sync Core Routines'}
-          </button>
-        </div>
-      )}
 
     </div>
   )

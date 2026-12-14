@@ -317,10 +317,12 @@ export default function History() {
                     onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') handleCardClick(session) }}
                   >
                     <div className="history-card-top">
-                      <span className="history-date">{formatDate(session.date)}</span>
+                      <div className="history-card-top-left">
+                        <span className="history-date">{formatDate(session.date)}</span>
+                        <WorkoutChip session={session} />
+                      </div>
                       <div className="history-card-top-right">
                         <span className="history-type">{config?.name || session.sessionType}</span>
-                        <WorkoutChip session={session} />
                         {(() => {
                           const tagObjs = resolveSessionTags(session)
                             .map(id => allTags.find(t => t.id === id))
