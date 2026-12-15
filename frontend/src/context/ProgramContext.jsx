@@ -102,6 +102,11 @@ export function ProgramProvider({ children }) {
     setWorkouts(await getWorkouts())
   }
 
+  // Reload the active workout's program state (e.g. after editing its days elsewhere).
+  async function reloadProgram() {
+    await loadProgramState()
+  }
+
   // Persist a new day order for the active workout and reflect it in state.
   async function updateDayOrder(newOrder) {
     const workoutId = program?.workoutId
@@ -136,7 +141,7 @@ export function ProgramProvider({ children }) {
   }
 
   return (
-    <ProgramContext.Provider value={{ program, workouts, activeWorkoutId, exerciseLibrary, loading, updateProgram, refreshExerciseLibrary, switchActiveWorkout, refreshWorkouts, updateDayOrder, renameWorkout }}>
+    <ProgramContext.Provider value={{ program, workouts, activeWorkoutId, exerciseLibrary, loading, updateProgram, refreshExerciseLibrary, switchActiveWorkout, refreshWorkouts, reloadProgram, updateDayOrder, renameWorkout }}>
       {children}
     </ProgramContext.Provider>
   )

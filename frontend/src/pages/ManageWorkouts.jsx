@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useProgram } from '../context/ProgramContext'
-import { cloneWorkout, softDeleteWorkout } from '../lib/dynamodb'
+import { cloneWorkout, softDeleteWorkout, createWorkout } from '../lib/dynamodb'
 import '../styles/ManageWorkout.css'
 
 export default function ManageWorkouts() {
@@ -14,7 +14,21 @@ export default function ManageWorkouts() {
   const [renameId, setRenameId] = useState(null)
   const [renameName, setRenameName] = useState('')
   const [renameDesc, setRenameDesc] = useState('')
+  const [newOpen, setNewOpen] = useState(false)
+  const [newName, setNewName] = useState('')
+  const [newDesc, setNewDesc] = useState('')
   const [busy, setBusy] = useState(false)
+
+  async function handleCreate() {
+    if (!newName.trim() || busy) return
+    setBusy(true)
+    try {
+      const id = await createWorkout({ name: newName.trim(), description: newDesc.trim(), days: [] })
+      await refreshWorkouts()
+      setNewOpen(false); setNewName(''); setNewDesc('')
+      navigate(`/manage/workouts/${id}`)
+    } finally { setBusy(false) }
+  }
 
   async function handleSwitch(workoutId) {
     setBusy(true)
@@ -69,26 +83,28 @@ export default function ManageWorkouts() {
       <div key={w.workoutId} className="mw-workout-card">
         <div className="mw-workout-card-top">
           <div className="mw-workout-card-info">
-            <span className="mw-workout-name">{w.name}</span>
-            <span className="mw-workout-meta">
-              {(w.dayOrder?.length || 0)} day{(w.dayOrder?.length || 0) === 1 ? '' : 's'}
-              {w.description ? ` · ${w.description}` : ''}
-            </span>
+            {renameId === w.workoutId ? (
+              <>
+                <input className="mw-input mw-workout-name-input" placeholder="Workout name" value={renameName} onChange={e => setRenameName(e.target.value)} autoFocus />
+                <input className="mw-input" placeholder="Description (optional)" value={renameDesc} onChange={e => setRenameDesc(e.target.value)} />
+                <div className="mw-confirm-inline">
+                  <button className="mw-confirm-yes" disabled={busy || !renameName.trim()} onClick={() => handleRename(w.workoutId)}>Save</button>
+                  <button className="mw-confirm-no" disabled={busy} onClick={() => setRenameId(null)}>Cancel</button>
+                </div>
+              </>
+            ) : (
+              <>
+                <span className="mw-workout-name">{w.name}</span>
+                {w.description && <span className="mw-workout-meta">{w.description}</span>}
+              </>
+            )}
           </div>
-          {isActive && <span className="mw-workout-active-badge">Active</span>}
+          {isActive && renameId !== w.workoutId && <span className="mw-workout-active-badge">Active</span>}
         </div>
 
-        {renameId === w.workoutId ? (
-          <div className="mw-rename-form">
-            <input className="mw-input" placeholder="Workout name" value={renameName} onChange={e => setRenameName(e.target.value)} autoFocus />
-            <input className="mw-input" placeholder="Description (optional)" value={renameDesc} onChange={e => setRenameDesc(e.target.value)} />
-            <div className="mw-confirm-inline">
-              <button className="mw-confirm-yes" disabled={busy || !renameName.trim()} onClick={() => handleRename(w.workoutId)}>Save</button>
-              <button className="mw-confirm-no" disabled={busy} onClick={() => setRenameId(null)}>Cancel</button>
-            </div>
-          </div>
-        ) : (
+        {renameId === w.workoutId ? null : (
         <div className="mw-workout-card-actions">
+          <button className="mw-sub-btn" onClick={() => navigate(`/manage/workouts/${w.workoutId}`)}>Edit days</button>
           <button className="mw-sub-btn" onClick={() => startRename(w)}>Rename</button>
           {!isActive && (
             confirmSwitch === w.workoutId ? (
@@ -146,9 +162,22 @@ export default function ManageWorkouts() {
       {inactive.length > 0 && <h3 className="mw-workouts-subhead">Inactive</h3>}
       {inactive.map(renderCard)}
 
+      {newOpen ? (
+        <div className="mw-rename-form">
+          <input className="mw-input" placeholder="New workout name" value={newName} onChange={e => setNewName(e.target.value)} autoFocus />
+          <input className="mw-input" placeholder="Description (optional)" value={newDesc} onChange={e => setNewDesc(e.target.value)} />
+          <div className="mw-confirm-inline">
+            <button className="mw-confirm-yes" disabled={busy || !newName.trim()} onClick={handleCreate}>Create</button>
+            <button className="mw-confirm-no" disabled={busy} onClick={() => { setNewOpen(false); setNewName(''); setNewDesc('') }}>Cancel</button>
+          </div>
+        </div>
+      ) : (
+        <button className="mw-edit-btn mw-new-workout-btn" onClick={() => setNewOpen(true)}>+ New Workout</button>
+      )}
+
       <p className="mw-workouts-hint">
-        Duplicate a workout to run a modified version. Editing a workout's days and
-        creating one from scratch are coming next.
+        Duplicate a workout to run a modified version, or create one from scratch with
+        “+ New Workout” and build its days.
       </p>
     </div>
   )

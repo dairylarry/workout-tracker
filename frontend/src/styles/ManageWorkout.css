@@ -41,6 +41,10 @@
   color: #666;
 }
 
+.mw-new-workout-btn {
+  margin-top: 1rem;
+}
+
 .mw-workout-card {
   border: 1px solid #ddd;
   border-radius: 6px;
@@ -64,6 +68,10 @@
 .mw-workout-name {
   font-weight: 600;
   font-size: 1rem;
+}
+
+.mw-workout-name-input {
+  font-weight: 600;
 }
 
 .mw-workout-meta {
@@ -126,6 +134,86 @@
   font-size: 0.78rem;
   color: #888;
   line-height: 1.4;
+}
+
+.mw-editor-exercises {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.mw-editor-ex-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mw-editor-ex-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.mw-editor-ex-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.mw-editor-ex-meta {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.mw-ex-remove {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #dc2626;
+  background: #fff;
+  color: #dc2626;
+  border-radius: 4px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mw-ex-name-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.mw-ex-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.mw-ex-fields label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.72rem;
+  color: #666;
+  gap: 0.2rem;
+}
+
+.mw-ex-fields input {
+  width: 4rem;
+  padding: 0.35rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.mw-ex-reprange {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.mw-ex-reprange input {
+  width: 3rem;
 }
 
 .mw-day-reorder {

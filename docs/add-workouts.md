@@ -177,16 +177,19 @@ Follow the repo rule: only add tests for this feature's logic (not blanket cover
 - Active-workout-driven ProgramContext; Manage Workout + StartSession read `dayOrder`.
 - Workout chip on History + SessionDetail (live name, denorm fallback).
 - All Workouts screen: set active (inline confirm + resume-cache clear), duplicate
-  (clone), delete (soft), rename + description.
+  (clone), delete (soft), rename + description (edited in place).
 - Day reorder (up/down arrows) in Manage Workout.
+- **Sync Options** moved to its own page (Home menu), out of Manage Workout.
+- **WorkoutEditor** (`/manage/workouts/:workoutId`, from the Workouts screen) — scoped
+  to any workout (active or inactive): create a blank workout; add/rename/remove/reorder
+  days; within a day add exercises from the library (prefilled with their default
+  sets/reps), edit sets/reps/RIR/rest, remove, and reorder.
 
 ## Deferred follow-ups
-- **Full from-scratch day & exercise editor in the UI** — adding/removing whole days
-  and assigning exercises to a new blank workout needs a sizable exercise-assignment
-  UI. For now, create a workout by **Duplicate + rename** (then edit as active), or via
-  the `create-workout.mjs` API script (supports a full day/exercise plan).
-- **Edit an inactive workout's days without activating it** — currently set it active,
-  then edit. (Scoped editor is a later refinement.)
+- **Subs & advanced per-exercise fields in the editor** — the WorkoutEditor doesn't yet
+  edit an exercise's substitutions or its superset / per-side / optional flags. Add via
+  the `create-workout.mjs` API script, or (for subs on the active workout) Manage
+  Workout's sub picker.
 
 ## Out of scope / future
 - **5/3/1 per workout.** TMs stay global for now. Later: a per-workout checkbox
