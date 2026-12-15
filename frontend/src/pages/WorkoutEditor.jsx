@@ -115,9 +115,10 @@ export default function WorkoutEditor() {
   }
 
   function exMeta(ex) {
-    const r = ex.repRange || []
-    const reps = r[0] === r[1] ? r[0] : `${r[0]}–${r[1]}`
-    return `${ex.sets} × ${reps}${ex.perSide ? '/side' : ''}${ex.rir != null ? ` · RIR ${ex.rir}` : ''}${ex.rest ? ` · ${ex.rest}` : ''}`
+    const r = ex.repRange
+    const reps = Array.isArray(r) ? (r[0] === r[1] ? r[0] : `${r[0]}–${r[1]}`) : null
+    const head = reps != null ? `${ex.sets} × ${reps}${ex.perSide ? '/side' : ''}` : null
+    return [head, ex.rir != null ? `RIR ${ex.rir}` : null, ex.rest].filter(Boolean).join(' · ')
   }
 
   async function persistExercises(day, exercises) {
@@ -261,57 +262,67 @@ export default function WorkoutEditor() {
                       </div>
                     </div>
                   ) : (
-                    <div key={ex.slotId || xi} className="mw-editor-ex-item">
-                      <div className="mw-editor-ex-row">
+                    <div key={ex.slotId || xi} className="mw-exercise">
+                      <div className="mw-ex-controls">
                         <span className="mw-day-reorder">
                           <button className="mw-reorder-btn" disabled={xi === 0 || busy} onClick={() => moveExercise(day, xi, -1)} aria-label="Move exercise up">▲</button>
                           <button className="mw-reorder-btn" disabled={xi === (day.exercises.length - 1) || busy} onClick={() => moveExercise(day, xi, 1)} aria-label="Move exercise down">▼</button>
                         </span>
-                        <div className="mw-editor-ex-info">
-                          <span className="mw-editor-ex-title">{getDisplayName(ex.name, exerciseLibrary)}{ex.superset ? ` · SS ${ex.superset}` : ''}{ex.optional ? ' · optional' : ''}</span>
-                          <span className="mw-editor-ex-meta">{exMeta(ex)}</span>
-                        </div>
-                        <button className="mw-sub-btn" disabled={busy} onClick={() => startEditExercise(day, xi)}>Edit</button>
-                        <button className="mw-ex-remove" disabled={busy} onClick={() => handleRemoveExercise(day, xi)} aria-label="Remove exercise">✕</button>
+                        <span className="mw-ex-controls-right">
+                          <button className="mw-sub-btn" disabled={busy} onClick={() => startEditExercise(day, xi)}>Edit</button>
+                          <button className="mw-ex-remove" disabled={busy} onClick={() => handleRemoveExercise(day, xi)} aria-label="Remove exercise">✕</button>
+                        </span>
                       </div>
-                      <div className="mw-editor-ex-subs">
-                        <span className="mw-subs-label">Subs:</span>
-                        {(ex.subs || []).length === 0 && <span className="mw-no-subs">None</span>}
-                        {(ex.subs || []).map(s => {
-                          const n = subName(s)
-                          return (
-                            <span key={n} className="mw-sub-chip">
-                              <span>{getDisplayName(n, exerciseLibrary)}</span>
-                              <button className="mw-sub-remove" disabled={busy} onClick={() => handleRemoveSub(day, xi, n)}>✕</button>
-                            </span>
-                          )
-                        })}
-                        {addSubFor && addSubFor.dayId === day.dayId && addSubFor.idx === xi ? (
-                          <div className="mw-sub-picker">
-                            <div className="mw-filter-row">
-                              <select value={exFilter} onChange={e => { setExFilter(e.target.value); setExFamily('') }} className="mw-filter">
-                                <option value="">All muscle groups</option>
-                                {MUSCLE_GROUPS.map(mg => <option key={mg} value={mg}>{mg}</option>)}
-                              </select>
-                              <select value={exFamily} onChange={e => setExFamily(e.target.value)} className="mw-filter">
-                                <option value="">All families</option>
-                                {availFamilies().map(f => <option key={f} value={f}>{f}</option>)}
-                              </select>
-                            </div>
-                            <div className="mw-sub-picker-list">
-                              {filteredLib().filter(l => l.name !== ex.name).map(libEx => (
-                                <button key={libEx.name} className="mw-sub-picker-item" disabled={busy} onClick={() => handleAddSub(day, xi, libEx)}>
-                                  {libEx.displayName || libEx.name}
-                                  <span className="mw-sub-picker-meta">{libEx.muscleGroups?.join(', ')}{libEx.family ? ` · ${libEx.family}` : ''}</span>
-                                </button>
-                              ))}
-                            </div>
-                            <button className="mw-confirm-no" onClick={() => { setAddSubFor(null); setExFilter(''); setExFamily('') }}>Close</button>
+                      <div className="mw-exercise-name">
+                        {getDisplayName(ex.name, exerciseLibrary)}
+                        {ex.superset && <span className={`mw-superset-badge superset-${ex.superset.toLowerCase()}`}>SS {ex.superset}</span>}
+                        {ex.optional && <span className="mw-optional-badge">optional</span>}
+                      </div>
+                      <div className="mw-editor-ex-meta">
+                        {ex.is531 ? <span className="mw-badge-531">5/3/1</span> : exMeta(ex)}
+                      </div>
+                      {!ex.is531 && (
+                        <div className="mw-subs">
+                          <div className="mw-subs-label">Subs</div>
+                          <div className="mw-subs-list">
+                            {(ex.subs || []).length === 0 && <span className="mw-no-subs">None</span>}
+                            {(ex.subs || []).map(s => {
+                              const n = subName(s)
+                              return (
+                                <span key={n} className="mw-sub-chip">
+                                  <span>{getDisplayName(n, exerciseLibrary)}</span>
+                                  <button className="mw-sub-remove" disabled={busy} onClick={() => handleRemoveSub(day, xi, n)}>✕</button>
+                                </span>
+                              )
+                            })}
                           </div>
-                        ) : (
-                          <button className="mw-add-sub-btn" onClick={() => { setAddSubFor({ dayId: day.dayId, idx: xi }); setAddExFor(null); setEditEx(null); setExFilter(''); setExFamily('') }}>+ Sub</button>
-                        )}
-                      </div>
+                          {addSubFor && addSubFor.dayId === day.dayId && addSubFor.idx === xi ? (
+                            <div className="mw-sub-picker">
+                              <div className="mw-filter-row">
+                                <select value={exFilter} onChange={e => { setExFilter(e.target.value); setExFamily('') }} className="mw-filter">
+                                  <option value="">All muscle groups</option>
+                                  {MUSCLE_GROUPS.map(mg => <option key={mg} value={mg}>{mg}</option>)}
+                                </select>
+                                <select value={exFamily} onChange={e => setExFamily(e.target.value)} className="mw-filter">
+                                  <option value="">All families</option>
+                                  {availFamilies().map(f => <option key={f} value={f}>{f}</option>)}
+                                </select>
+                              </div>
+                              <div className="mw-sub-picker-list">
+                                {filteredLib().filter(l => l.name !== ex.name).map(libEx => (
+                                  <button key={libEx.name} className="mw-sub-picker-item" disabled={busy} onClick={() => handleAddSub(day, xi, libEx)}>
+                                    {libEx.displayName || libEx.name}
+                                    <span className="mw-sub-picker-meta">{libEx.muscleGroups?.join(', ')}{libEx.family ? ` · ${libEx.family}` : ''}</span>
+                                  </button>
+                                ))}
+                              </div>
+                              <button className="mw-confirm-no" onClick={() => { setAddSubFor(null); setExFilter(''); setExFamily('') }}>Close</button>
+                            </div>
+                          ) : (
+                            <button className="mw-add-sub-btn" onClick={() => { setAddSubFor({ dayId: day.dayId, idx: xi }); setAddExFor(null); setEditEx(null); setExFilter(''); setExFamily('') }}>+ Sub</button>
+                          )}
+                        </div>
+                      )}
                     </div>
                   )
                 ))}

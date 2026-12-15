@@ -143,29 +143,6 @@
   margin-bottom: 0.75rem;
 }
 
-.mw-editor-ex-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.mw-editor-ex-info {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-}
-
-.mw-editor-ex-title {
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.mw-editor-ex-meta {
-  font-size: 0.75rem;
-  color: #666;
-}
-
 .mw-ex-remove {
   flex-shrink: 0;
   width: 32px;
@@ -216,18 +193,33 @@
   width: 3rem;
 }
 
-.mw-editor-ex-item {
+.mw-ex-controls {
   display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
 }
 
-.mw-editor-ex-subs {
+.mw-ex-controls-right {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem;
-  padding-left: 2.4rem;
+  gap: 0.4rem;
+}
+
+.mw-optional-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  background: #f3f4f6;
+  color: #777;
+  white-space: nowrap;
+}
+
+.mw-editor-ex-meta {
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 0.2rem;
 }
 
 .mw-ex-flags {
