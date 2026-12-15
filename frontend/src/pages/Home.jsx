@@ -96,11 +96,11 @@ export default function Home() {
         <button onClick={() => navigate('/weight')}>Log Weight</button>
         <button onClick={() => navigate('/manage')}>Manage Workout</button>
         <button onClick={() => navigate('/manage/library')}>Exercise Library</button>
-        <button onClick={() => navigate('/sync')}>Sync Options</button>
         <button onClick={() => navigate('/531')}>5/3/1 Config</button>
         <button onClick={() => navigate('/plan')}>View Plan</button>
         <button onClick={() => navigate('/progression')}>Progression Guide</button>
         <button onClick={() => navigate('/interval')}>Interval Timer</button>
+        <button onClick={() => navigate('/sync')}>Sync Options</button>
       </nav>
     </div>
   )

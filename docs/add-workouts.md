@@ -183,13 +183,13 @@ Follow the repo rule: only add tests for this feature's logic (not blanket cover
 - **WorkoutEditor** (`/manage/workouts/:workoutId`, from the Workouts screen) — scoped
   to any workout (active or inactive): create a blank workout; add/rename/remove/reorder
   days; within a day add exercises from the library (prefilled with their default
-  sets/reps), edit sets/reps/RIR/rest, remove, and reorder.
+  sets/reps), edit sets/reps/RIR/rest, per-side/optional/superset, manage substitutions,
+  remove, and reorder.
 
 ## Deferred follow-ups
-- **Subs & advanced per-exercise fields in the editor** — the WorkoutEditor doesn't yet
-  edit an exercise's substitutions or its superset / per-side / optional flags. Add via
-  the `create-workout.mjs` API script, or (for subs on the active workout) Manage
-  Workout's sub picker.
+- **Marking an exercise as 5/3/1 (`is531`) in the editor** — left out on purpose; 5/3/1
+  lifts are tied to the global training-max config. Set via the `create-workout.mjs`
+  API script if needed.
 
 ## Out of scope / future
 - **5/3/1 per workout.** TMs stay global for now. Later: a per-workout checkbox
