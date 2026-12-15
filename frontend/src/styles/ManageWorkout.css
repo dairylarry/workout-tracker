@@ -347,6 +347,129 @@
   text-align: right;
 }
 
+/* Editor day header: controls row, title, stacked subtitle */
+.mw-day-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.mw-day-title {
+  display: block;
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.mw-day-subtitle {
+  font-size: 0.8rem;
+  color: #888;
+  margin: 0.1rem 0 0.75rem;
+}
+
+/* Rearrange mode */
+.mw-rearrange-btn {
+  width: 100%;
+  padding: 0.6rem;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 2px solid #111;
+  background: #fff;
+  color: #111;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 1.25rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mw-rearrange-done {
+  width: 100%;
+  padding: 0.6rem;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 2px solid #111;
+  background: #111;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mw-rearrange-hint {
+  font-size: 0.78rem;
+  color: #888;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.mw-rearrange-group {
+  margin-bottom: 1rem;
+}
+
+.mw-rearrange-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  margin-bottom: 0.4rem;
+  background: #fff;
+}
+
+.mw-rearrange-day-row {
+  background: #f3f4f6;
+  border-color: #ddd;
+}
+
+.mw-rearrange-ex-row {
+  margin-left: 1.5rem;
+}
+
+.mw-rearrange-name-btn {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mw-rearrange-chevron {
+  font-size: 0.7rem;
+  color: #888;
+}
+
+.mw-rearrange-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+.mw-reorder-day {
+  border-color: #111;
+  color: #111;
+}
+
+.mw-reorder-ex {
+  border-color: #ddd;
+  color: #b0b0b0;
+}
+
 .mw-reset-filters {
   padding: 0.4rem 0.6rem;
   border: 1px solid #ddd;

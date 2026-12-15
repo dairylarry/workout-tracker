@@ -21,6 +21,8 @@ export default function WorkoutEditor() {
   const [editDayId, setEditDayId] = useState(null)
   const [editDay, setEditDay] = useState({ name: '', day: '', focus: '' })
   const [confirmRemove, setConfirmRemove] = useState(null)
+  const [rearrange, setRearrange] = useState(false)
+  const [expandedDays, setExpandedDays] = useState(() => new Set())
   const [addExFor, setAddExFor] = useState(null) // dayId with the exercise picker open
   const [addSubFor, setAddSubFor] = useState(null) // { dayId, idx } with the sub picker open
   const [exFilter, setExFilter] = useState('')
@@ -210,6 +212,14 @@ export default function WorkoutEditor() {
     await persistExercises(day, updated)
   }
 
+  function toggleExpand(dayId) {
+    setExpandedDays(prev => {
+      const next = new Set(prev)
+      next.has(dayId) ? next.delete(dayId) : next.add(dayId)
+      return next
+    })
+  }
+
   if (!days) return <div className="manage-workout"><p>Loading...</p></div>
 
   return (
@@ -217,6 +227,44 @@ export default function WorkoutEditor() {
       <button className="back" onClick={() => navigate('/manage/workouts')}>← Back</button>
       <h2>{meta?.name || workoutId}</h2>
       {meta?.description && <p className="mw-workout-meta">{meta.description}</p>}
+
+      {rearrange ? (
+        <div className="mw-rearrange">
+          <button className="mw-rearrange-done" onClick={() => setRearrange(false)}>Done rearranging</button>
+          <p className="mw-rearrange-hint">Dark arrows move days. Tap a day to expand it and reorder its exercises (lighter arrows).</p>
+          {days.map((day, i) => {
+            const expanded = expandedDays.has(day.dayId)
+            return (
+              <div key={day.dayId} className="mw-rearrange-group">
+                <div className="mw-rearrange-row mw-rearrange-day-row">
+                  <button className="mw-rearrange-name-btn" onClick={() => toggleExpand(day.dayId)}>
+                    <span className="mw-rearrange-chevron">{expanded ? '▾' : '▸'}</span>
+                    {day.name}
+                  </button>
+                  <span className="mw-day-reorder">
+                    <button className="mw-reorder-btn mw-reorder-day" disabled={i === 0 || busy} onClick={() => moveDay(i, -1)} aria-label="Move day up">▲</button>
+                    <button className="mw-reorder-btn mw-reorder-day" disabled={i === days.length - 1 || busy} onClick={() => moveDay(i, 1)} aria-label="Move day down">▼</button>
+                  </span>
+                </div>
+                {expanded && (day.exercises || []).length === 0 && (
+                  <div className="mw-rearrange-row mw-rearrange-ex-row"><span className="mw-no-subs">No exercises</span></div>
+                )}
+                {expanded && (day.exercises || []).map((ex, xi) => (
+                  <div key={ex.slotId || xi} className="mw-rearrange-row mw-rearrange-ex-row">
+                    <span className="mw-rearrange-name">{getDisplayName(ex.name, exerciseLibrary)}</span>
+                    <span className="mw-day-reorder">
+                      <button className="mw-reorder-btn mw-reorder-ex" disabled={xi === 0 || busy} onClick={() => moveExercise(day, xi, -1)} aria-label="Move exercise up">▲</button>
+                      <button className="mw-reorder-btn mw-reorder-ex" disabled={xi === (day.exercises.length - 1) || busy} onClick={() => moveExercise(day, xi, 1)} aria-label="Move exercise down">▼</button>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )
+          })}
+        </div>
+      ) : (
+        <>
+      {days.length > 0 && <button className="mw-rearrange-btn" onClick={() => setRearrange(true)}>⇅ Rearrange</button>}
 
       {days.map((day, i) => (
         <div key={day.dayId} className="mw-session">
@@ -232,13 +280,22 @@ export default function WorkoutEditor() {
             </div>
           ) : (
             <>
-              <h3>
-                <span className="mw-day-reorder">
-                  <button className="mw-reorder-btn" disabled={i === 0 || busy} onClick={() => moveDay(i, -1)} aria-label="Move day up">▲</button>
-                  <button className="mw-reorder-btn" disabled={i === days.length - 1 || busy} onClick={() => moveDay(i, 1)} aria-label="Move day down">▼</button>
-                </span>
-                {day.name} <span className="mw-day">{[day.day, day.focus].filter(Boolean).join(' · ')}</span>
-              </h3>
+              <div className="mw-day-controls">
+                <button className="mw-sub-btn" onClick={() => startEditDay(day)}>Edit</button>
+                {confirmRemove === day.dayId ? (
+                  <span className="mw-confirm-inline">
+                    <span>Remove “{day.name}”?</span>
+                    <button className="mw-confirm-yes" disabled={busy} onClick={() => handleRemoveDay(day.dayId)}>Remove</button>
+                    <button className="mw-confirm-no" disabled={busy} onClick={() => setConfirmRemove(null)}>Cancel</button>
+                  </span>
+                ) : (
+                  <button className="mw-workout-delete" onClick={() => { setConfirmRemove(day.dayId); setEditDayId(null) }}>Remove</button>
+                )}
+              </div>
+              <h3 className="mw-day-title">{day.name}</h3>
+              {[day.day, day.focus].filter(Boolean).length > 0 && (
+                <p className="mw-day-subtitle">{[day.day, day.focus].filter(Boolean).join(' · ')}</p>
+              )}
               <div className="mw-editor-exercises">
                 {(day.exercises || []).length === 0 && <span className="mw-no-subs">No exercises yet</span>}
                 {(day.exercises || []).map((ex, xi) => (
@@ -353,18 +410,6 @@ export default function WorkoutEditor() {
                   <button className="mw-add-sub-btn" onClick={() => { setAddExFor(day.dayId); setAddSubFor(null); setExFilter(''); setExFamily(''); setEditEx(null) }}>+ Add Exercise</button>
                 )}
               </div>
-              <div className="mw-workout-card-actions">
-                <button className="mw-sub-btn" onClick={() => startEditDay(day)}>Edit day</button>
-                {confirmRemove === day.dayId ? (
-                  <div className="mw-confirm-inline">
-                    <span>Remove “{day.name}”?</span>
-                    <button className="mw-confirm-yes" disabled={busy} onClick={() => handleRemoveDay(day.dayId)}>Remove</button>
-                    <button className="mw-confirm-no" disabled={busy} onClick={() => setConfirmRemove(null)}>Cancel</button>
-                  </div>
-                ) : (
-                  <button className="mw-workout-delete" onClick={() => { setConfirmRemove(day.dayId); setEditDayId(null) }}>Remove day</button>
-                )}
-              </div>
             </>
           )}
         </div>
@@ -384,7 +429,9 @@ export default function WorkoutEditor() {
         <button className="mw-edit-btn" onClick={() => { setAddingDay(true); setEditDayId(null); setConfirmRemove(null) }}>+ Add Day</button>
       )}
 
-      <p className="mw-workouts-hint">Add, rename, reorder, or remove days; within each day, add exercises from the library and edit their sets, reps, RIR, and rest.</p>
+          <p className="mw-workouts-hint">Add, rename, or remove days; within each day, add exercises from the library and edit them. Use <strong>Rearrange</strong> to reorder days and exercises.</p>
+        </>
+      )}
     </div>
   )
 }
