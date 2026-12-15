@@ -357,14 +357,16 @@ export default function WorkoutEditor() {
                     </div>
                   ) : (
                     <div key={ex.slotId || xi} className="mw-exercise">
-                      <div className="mw-ex-controls">
-                        <button className="mw-sub-btn" disabled={busy} onClick={() => startEditExercise(day, xi)}>Edit</button>
-                        <button className="mw-ex-remove" disabled={busy} onClick={() => handleRemoveExercise(day, xi)} aria-label="Remove exercise">✕</button>
-                      </div>
-                      <div className="mw-exercise-name">
-                        {getDisplayName(ex.name, exerciseLibrary)}
-                        {ex.superset && <span className={`mw-superset-badge superset-${ex.superset.toLowerCase()}`}>SS {ex.superset}</span>}
-                        {ex.optional && <span className="mw-optional-badge">optional</span>}
+                      <div className="mw-ex-top">
+                        <div className="mw-exercise-name">
+                          {getDisplayName(ex.name, exerciseLibrary)}
+                          {ex.superset && <span className={`mw-superset-badge superset-${ex.superset.toLowerCase()}`}>SS {ex.superset}</span>}
+                          {ex.optional && <span className="mw-optional-badge">optional</span>}
+                        </div>
+                        <div className="mw-ex-actions">
+                          <button className="mw-ex-edit-btn" disabled={busy} onClick={() => startEditExercise(day, xi)}>Edit</button>
+                          <button className="mw-ex-remove" disabled={busy} onClick={() => handleRemoveExercise(day, xi)} aria-label="Remove exercise">✕</button>
+                        </div>
                       </div>
                       <div className="mw-editor-ex-meta">
                         {ex.is531 ? <span className="mw-badge-531">5/3/1</span> : exMeta(ex)}

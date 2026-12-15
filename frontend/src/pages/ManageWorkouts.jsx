@@ -104,7 +104,7 @@ export default function ManageWorkouts() {
 
         {renameId === w.workoutId ? null : (
         <div className="mw-workout-card-actions">
-          <button className="mw-sub-btn" onClick={() => navigate(`/manage/workouts/${w.workoutId}`)}>Edit days</button>
+          <button className="mw-sub-btn" onClick={() => navigate(`/manage/workouts/${w.workoutId}`)}>Edit</button>
           <button className="mw-sub-btn" onClick={() => startRename(w)}>Rename</button>
           {!isActive && (
             confirmSwitch === w.workoutId ? (
@@ -175,10 +175,6 @@ export default function ManageWorkouts() {
         <button className="mw-edit-btn mw-new-workout-btn" onClick={() => setNewOpen(true)}>+ New Workout</button>
       )}
 
-      <p className="mw-workouts-hint">
-        Duplicate a workout to run a modified version, or create one from scratch with
-        “+ New Workout” and build its days.
-      </p>
     </div>
   )
 }
