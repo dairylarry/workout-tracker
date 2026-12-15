@@ -29,6 +29,7 @@ export default function WorkoutEditor() {
   const [exFilter, setExFilter] = useState('')
   const [exFamily, setExFamily] = useState('')
   const [editEx, setEditEx] = useState(null) // { dayId, idx }
+  const [confirmRemoveEx, setConfirmRemoveEx] = useState(null) // { dayId, idx }
   const [editExVals, setEditExVals] = useState({ sets: '', repMin: '', repMax: '', rir: '', rest: '', perSide: false, optional: false, superset: '' })
 
   async function reload() {
@@ -365,9 +366,16 @@ export default function WorkoutEditor() {
                         </div>
                         <div className="mw-ex-actions">
                           <button className="mw-ex-edit-btn" disabled={busy} onClick={() => startEditExercise(day, xi)}>Edit</button>
-                          <button className="mw-ex-remove" disabled={busy} onClick={() => handleRemoveExercise(day, xi)} aria-label="Remove exercise">✕</button>
+                          <button className="mw-ex-remove" disabled={busy} onClick={() => setConfirmRemoveEx({ dayId: day.dayId, idx: xi })} aria-label="Remove exercise">✕</button>
                         </div>
                       </div>
+                      {confirmRemoveEx && confirmRemoveEx.dayId === day.dayId && confirmRemoveEx.idx === xi && (
+                        <div className="mw-confirm-inline mw-ex-remove-confirm">
+                          <span>Remove this exercise?</span>
+                          <button className="mw-confirm-yes" disabled={busy} onClick={async () => { await handleRemoveExercise(day, xi); setConfirmRemoveEx(null) }}>Remove</button>
+                          <button className="mw-confirm-no" disabled={busy} onClick={() => setConfirmRemoveEx(null)}>Cancel</button>
+                        </div>
+                      )}
                       <div className="mw-editor-ex-meta">
                         {ex.is531 ? <span className="mw-badge-531">5/3/1</span> : exMeta(ex)}
                       </div>
