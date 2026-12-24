@@ -6,7 +6,7 @@
 **Core:** 10 min after Lower A and Upper B (see Core section under Notes)
 
 **Intensity:** RIR = reps in reserve. Compounds: RIR 2. Isolations: RIR 1.
-**5s PRO** applies to Bench and Squat only. During the cut, run the 3-week wave then deload every 4th week — **training max held flat throughout.** (The maintenance phase reverts to 2 cycles then a deload, with TM increases resumed.)
+**5s PRO** applies to Bench and Squat only. During the cut, run the 3-week wave then deload every 4th week — **training max held flat throughout.** (In the short maintenance window you run a single 3-week cycle with TM increases resumed — see the timeline; the full 2-cycles-then-deload cadence only applies in a longer building phase.)
 
 - Week 1: 65/75/85% × 5/5/5 · Week 2: 70/80/90% × 5/5/5 · Week 3: 75/85/95% × 5/5/5
 - All sets are 5 reps — no AMRAP. Stop each set cleanly, do not grind.
@@ -137,7 +137,7 @@
 *Tricep Pushdown: rope or bar, whichever is more comfortable — the difference is marginal and both train the long head in a shortened position. Pick the one that lets you train harder.*
 *Superset C: OHT Extension + Hammer Curl — do back to back, rest after the curl.*
 *Incline DB Curl: set bench to 30–45°, let arms hang straight down at the bottom for a full stretch on the bicep long head.*
-*Upper C-5 is **dropped for both cuts** (Cut 1 and Cut 2 run 4-day). It returns in the reverse/maintenance phase (late Apr onward) — and is the natural home for the added side-delt volume from April on.*
+*Upper C-5 is **dropped for both cuts** — and the reverse diet also stays 4-day cut-block. It returns only in the **maintenance phase** (late Apr) as an optional 5th day. Treat it as bonus side-delt/arm volume; don't let the added delt work live only here, or it vanishes on weeks you skip it (see the maintenance-phase preview).*
 
 ### 5-Day Week Adjustments (maintenance phase only)
 
@@ -287,7 +287,7 @@ Each cycle = 3 weeks of the 5s PRO wave (65/75/85 → 70/80/90 → 75/85/95, fla
 | Phase | Dates | Protocol |
 | --- | --- | --- |
 | **Reverse diet** | Mar 29 – Apr 25 | 2,300 → 2,700 at +100 kcal/week. Training stays as the cut block until maintenance. |
-| **Maintenance** | Apr 26 – May 16 | Hold ~2,700. Reintroduce Upper C-5 / 5-day weeks. **Begin raising side-delt volume above 8 sets/week.** TM increases resume — **consider running it as 5/3/1 Forever leaders → anchor:** ~2 leader cycles (5s PRO, as now) then a 1-cycle anchor (traditional 5/3/1 with a PR/AMRAP top set) to express the strength once recovery is back. The anchor belongs here, never during a cut. |
+| **Maintenance** | Apr 26 – May 16 | Hold ~2,700. **One 5s PRO cycle (3 weeks), TM increases resumed** — this is a short window, not a peak. Optionally reintroduce Upper C-5 / 5-day weeks and nudge side-delt volume above 8 sets/week (see preview). **No anchor here — 3 weeks is too short; a leaders→anchor peak needs a longer block, so park it for a phase later in 2027.** |
 | **Cut 2** | May 17 – Jun 27 (6–7 wk) | **Same cut-block training as Cut 1** (same volume reductions, TM flat, 4-day, 3-weeks-+-deload cadence), ~2,250 kcal, toward **~175 lb / ~9%**. **9% is provisional — reassess at scan #2; commit only if 11% looks and feels good.** Deload cadence and exact calories finalized after scan #2. |
 | — | **~Sat Jun 26** | **DEXA scan #3** (end of Cut 2) |
 
@@ -295,10 +295,10 @@ Each cycle = 3 weeks of the 5s PRO wave (65/75/85 → 70/80/90 → 75/85/95, fla
 
 The April maintenance block starts from the **exact Fall 2026 template** (same split, exercises, and base set counts the cut restores). Two deliberate changes ride on top — **not yet locked; decide in March once scan #2 and recovered strength are in:**
 
-1. **Side delts go above 8 sets/week.** The current program and the restored base both sit at 8 (4 Lower A + 4 Upper B). Maintenance is where to push past that — side delts are the one genuine long-term gap, and the reintroduced Upper C-5 is the natural home for the extra sets. Build up gradually (e.g. +3–4 sets), watch front-delt/pressing fatigue.
-2. **Progression flavor changes.** The cut holds TM flat with 5s PRO (no AMRAP). Maintenance resumes TM increases and opens the option to run 5/3/1 as **leaders → anchor**: ~2 leader cycles (5s PRO, as now) then a 1-cycle **anchor** with a real AMRAP/PR top set to express the strength. Fall 2026 is all 5s PRO with no AMRAP, so the anchor's top-set scheme is genuinely new. The anchor belongs here, never during a cut.
+1. **Side delts go above 8 sets/week.** The current program and the restored base both sit at 8 (4 Lower A + 4 Upper B). Maintenance is where to push past that — side delts are the one genuine long-term gap. Put a **reliable bump into the 4-day template** (e.g. +1 lateral set on Upper A or B → ~9–10 sets) and treat **Upper C-5 as optional bonus on top** (≈12–13 sets on the weeks you run it). Don't park the whole increase on C-5, or it disappears on busy weeks. Build up gradually; watch front-delt/pressing fatigue.
+2. **TM increases resume.** The cut holds TM flat; maintenance is where you start adding to the training max again. Keep it 5s PRO — the window is only **3 weeks = one cycle**, so just run that single cycle with the TM moving up. This is *not* the place for a 5/3/1 leaders→anchor peak: that needs ~6–9 weeks of accumulated base plus room to express it. If you want an anchor with AMRAP/PR top sets to test strength, save it for a longer building phase later in 2027.
 
-**Simple default if you'd rather not add complexity:** re-run Fall 2026 as-is through maintenance — hold side delts at 8, skip the anchor, keep 5s PRO with TM increases resumed. The two changes above are the *upgrade* path, not a requirement.
+**Simple default if you'd rather not add complexity:** re-run Fall 2026 as-is for the 3 weeks — hold side delts at 8, 5s PRO with TM increases resumed. The two changes above are the *upgrade* path, not a requirement.
 
 **Target-weight reference** (settled FFM ~159; scale and DXA treated as interchangeable):
 
