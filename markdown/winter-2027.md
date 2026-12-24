@@ -24,7 +24,7 @@
 
 **Current status (baseline, 2026-12-17 DEXA):** 30M, 5'8", body fat **14.7%**, lean tissue 153.1 lb, FFM 160.6 lb, **FFMI 24.4 (24.9 normalized) — at the natural-lifter ceiling**, ALMI 11.3 kg/m² (~98th pct). You are lean and near your muscular ceiling — this block is about *revealing* the physique, not building more. The plan is two cuts separated by a reverse-and-maintain window, run against a measured maintenance of ~2,700–2,750 kcal.
 
-**Nutrition (Cut 1):** **2,300 kcal/day (flat) and 200–210g protein (200 is a fine floor) are the two hard targets; fat is a ~55–60g floor and carbs are the flexible remainder** (reference split ~205P / 70F / 210C). That's ~400–450/day under maintenance ≈ ~0.8 lb/week of fat at steady state (weeks 1–2 drop faster as holiday water unwinds — not fat). Weigh every morning, judge the 7-day average, and start steering from week 3. Carbs weighted toward pre-/post-lift meals. Cut 2 (May–Jun) runs ~2,250. Full targets and the adjustment table are in the Cut Block.
+**Nutrition (Cut 1):** **2,300 kcal/day (flat) and 200–210g protein (200 is a fine floor) are the two hard targets; fat is a ~55g floor and carbs are the flexible remainder** (reference split ~205P / 70F / 210C). That's ~400–450/day under maintenance ≈ ~0.8 lb/week of fat at steady state (weeks 1–2 drop faster as holiday water unwinds — not fat). Weigh every morning, judge the 7-day average, and start steering from week 3. Carbs weighted toward pre-/post-lift meals. Cut 2 (May–Jun) runs ~2,250. Full targets and the adjustment table are in the Cut Block.
 
 *The session tables below show the **Jan–Mar cut volumes** — the reductions are already applied. The Cut Block summarizes what was trimmed from the base program; restore those sets in the April maintenance phase.*
 
@@ -64,7 +64,7 @@
 *Superset: EZ Bar Skullcrusher + EZ Bar Curl — do back to back, rest after the curl. Same bar. Skullcrusher has 4 sets, curl has 3 — do the last skullcrusher set on its own. Run it as straight sets when the gym is crowded.*
 *Incline Cable Fly is dropped from Upper A for the cut (chest volume is trimmed here — see Cut Block). It returns in the maintenance phase.*
 *Seated DB Shoulder Press: dropped. Front delts are covered by bench and Incline DB Press. Add it back at 2 sets if shoulders lag or if handstand work resumes.*
-*EZ Bar Skullcrusher: the bar must travel **past/behind the head**, upper arms angled back ~30° — not vertical. A skullcrusher to the forehead with a vertical upper arm trains the long head in a shortened position and is barely different from a pushdown; the behind-the-head path is the entire point of this exercise. EZ bar, not straight. Control the eccentric. Build up: 3 sets for the first two weeks, then 4. If elbows complain, swap to Overhead Cable Extension — same long-head emphasis, gentler joint.*
+*EZ Bar Skullcrusher: the bar must travel **past/behind the head**, upper arms angled back ~30° — not vertical. A skullcrusher to the forehead with a vertical upper arm trains the long head in a shortened position and is barely different from a pushdown; the behind-the-head path is the entire point of this exercise. EZ bar, not straight. Control the eccentric. If elbows complain, swap to Overhead Cable Extension — same long-head emphasis, gentler joint.*
 *Weighted Pull-Up: a dip belt solves loading at any gym. If weight is genuinely unavailable, substitute heavy Lat Pulldown 4 x 6–10 rather than dropping to bodyweight — unweighted 6–10 is far from failure if you can do 12+ clean reps, and it duplicates the Upper B pull-up.*
 *Seated Cable Row: use a close or neutral grip, pull to lower abdomen with elbows tucked close to your sides — think "elbow to hip" to shift emphasis toward the lats.*
 
@@ -199,7 +199,7 @@ On weeks that include Upper C-5, reduce isolation volume on Upper A and Upper B 
 Two governing rules:
 
 1. **Cut volume, hold intensity.** Maintenance volume is a fraction of growth volume as long as loads stay heavy. Dropping to lighter weights and higher reps to "lean out" is the classic error and is how people lose muscle on a cut. Rep ranges stay exactly as written.
-2. **Cut unevenly — trim where you are well served, protect the priorities.** Quads get ~22 direct sets/week and are not the bottleneck, so legs and chest absorb most of the reduction (direct chest drops from 9 → 5 accessory sets/week; heavy bench is untouched). **Side delts and triceps are protected — their volume does NOT come down.**
+2. **Cut unevenly — trim where you are well served, protect the priorities.** Legs get ~22 direct sets/week (quads ~12, plus posterior chain and glutes) and are not the bottleneck, so legs and chest absorb most of the reduction (direct chest drops from 9 → 5 accessory sets/week; heavy bench is untouched). **Side delts and triceps are protected — their volume does NOT come down.**
 
 **The session tables above already apply these reductions.** This table is the record of what was trimmed from the base program — reverse it in the April maintenance phase.
 
@@ -220,9 +220,10 @@ Roughly a 15–18% volume reduction. Sessions land at ~55–70 min.
 ### Nutrition during the cut
 
 - **Two hard targets: calories (~2,300/day, flat — no cycling) and protein (200–210g/day — 200 is a fine floor, aim for the range).** Protein is the muscle-retention lever for a lean, advanced lifter in a deficit — hit the floor every day, not just good days.
-- **Fat is a floor (~55–60g/day), not a fixed number** — stay at or above it. **Carbs are the flexible remainder.** Fat and carbs trade freely against each other as long as calories and protein land and fat doesn't *chronically* sit below the floor (one lower-fat day to fit a carby meal is fine). A convenient reference split is ~205P / 70F / 210C (~2,290), but anything from ~60–90g fat with carbs adjusted to match works.
+- **Fat is a floor (~55g/day — roughly the physiological minimum for hormones and satiety), not a fixed number** — stay at or above it, anywhere in a ~55–90g working range. **Carbs are the flexible remainder.** Fat and carbs trade freely as long as calories and protein land and fat doesn't *chronically* sit at the floor (one lower-fat day to fit a carby meal is fine). A convenient reference split is ~205P / 70F / 210C (~2,290). **On lifting days (Mon/Tue/Thu/Fri), lean toward the low end of the fat range** so carbs are higher for training; save your higher-fat days for rest days.
 - Against a maintenance of ~2,700–2,750, that's a ~400–450/day deficit ≈ ~0.8 lb/week of fat at steady state. Expect **weeks 1–2 to drop faster (~3–4 lb)** as the holiday carb/sodium/water bump unwinds — that is not fat.
 - **Carbs (whatever's left) weight toward pre- and post-lift meals** — protect those two.
+- **Fiber ~30–35g/day**, and **keep sodium roughly consistent day to day.** Fiber helps satiety and regularity on lower food volume; steady sodium keeps water weight from swinging and muddying the 7-day trend (a salty day can add 1–2 lb of water that reads as a false stall).
 
 **How to steer:** weigh every morning, judge the **7-day average** only. Ignore weeks 1–2. From week 3, check every 2 weeks:
 
@@ -230,7 +231,7 @@ Roughly a 15–18% volume reduction. Sessions land at ~55–70 min.
 | --- | --- |
 | Losing ~0.5–1 lb/week | On target — hold 2,300. |
 | Losing > ~1.25 lb/week (past week 2) | Add ~100–150 kcal (protects muscle). |
-| Flat for 2+ weeks | First confirm steps held ~9k. If yes, drop ~150 kcal. If steps slipped, restore them first. |
+| Flat, or losing < ~0.4 lb/week, for 2+ weeks | First confirm steps held ~9k. If yes, drop ~150 kcal. If steps slipped, restore them first. |
 
 Change one lever at a time — calories *or* steps — and give each change two weeks. MacroFactor automates this from your log and weigh-ins.
 
@@ -264,7 +265,7 @@ The arc is **Cut 1 → reverse → maintenance → Cut 2**, built around the 4-s
 | DEXA scan #2 | ~Sat Mar 27 | — | — | end-of-Cut-1 checkpoint |
 | **Reverse diet** | Mar 29 – Apr 25 | 4 | 2,300 → 2,700 (+100/wk) | hold weight, restore fuel |
 | **Maintenance** | Apr 26 – May 16 | 3 | ~2,700 | hold; rebuild volume |
-| **Cut 2** | May 17 – Jun 27 | 6–7 | ~2,250 | ~175 lb / ~9% *(provisional)* |
+| **Cut 2** | May 17 – Jun 27 | 6 | ~2,250 | ~175 lb / ~9% *(provisional)* |
 | DEXA scan #3 | ~Sat Jun 26 | — | — | end-of-Cut-2 checkpoint |
 
 ### Cut 1 detail (12 weeks — three 4-week cycles)
@@ -289,7 +290,7 @@ Each cycle = 3 weeks of the 5s PRO wave (65/75/85 → 70/80/90 → 75/85/95, fla
 | --- | --- | --- |
 | **Reverse diet** | Mar 29 – Apr 25 | 2,300 → 2,700 at +100 kcal/week. Training stays as the cut block until maintenance. |
 | **Maintenance** | Apr 26 – May 16 | Hold ~2,700. **One 5s PRO cycle (3 weeks), TM increases resumed** — this is a short window, not a peak. Optionally reintroduce Upper C-5 / 5-day weeks and nudge side-delt volume above 8 sets/week (see preview). **No anchor here — 3 weeks is too short; a leaders→anchor peak needs a longer block, so park it for a phase later in 2027.** |
-| **Cut 2** | May 17 – Jun 27 (6–7 wk) | **Same cut-block training as Cut 1** (same volume reductions, TM flat, 4-day, 3-weeks-+-deload cadence), ~2,250 kcal, toward **~175 lb / ~9%**. **9% is provisional — reassess at scan #2; commit only if 11% looks and feels good.** Deload cadence and exact calories finalized after scan #2. |
+| **Cut 2** | May 17 – Jun 27 (6 wk) | **Same cut-block training as Cut 1** (same volume reductions, TM flat, 4-day, 3-weeks-+-deload cadence), ~2,250 kcal, toward **~175 lb / ~9%**. **9% is provisional — reassess at scan #2; commit only if 11% looks and feels good.** Deload cadence and exact calories finalized after scan #2. |
 | — | **~Sat Jun 26** | **DEXA scan #3** (end of Cut 2) |
 
 #### Maintenance-phase preview — how it differs from the base program (reassess at the March scan)
@@ -318,7 +319,7 @@ The April maintenance block starts from the **exact Fall 2026 template** (same s
 
 ### Calorie Targets
 
-**Stats:** 30M · 5'8" · ~186–189 lb (starting the cut) · settled FFM ~159–160 lb
+**Stats:** 30M · 5'8" · ~188–190 lb (realistic Jan 4 starting weight — 187.5 on Dec 17 and still drifting up) · settled FFM ~159–160 lb
 **DXA RMR (2026-12-17):** 1,848 cal/day (estimated from lean mass, consistent with Katch-McArdle)
 
 | Activity Level | Multiplier | TDEE |
@@ -328,7 +329,7 @@ The April maintenance block starts from the **exact Fall 2026 template** (same s
 | **Current (4–5x lift + pickleball/yoga + ~2–3 runs/mo + ~9k steps)** | **~1.47** | **~2,715** |
 | Training hard 6x/week | 1.7 | ~3,140 |
 
-**Maintenance ≈ 2,700–2,750**, bottom-up from the measured RMR. The home scale independently confirmed a **dead-flat 179.5 lb across Aug–Oct 2026** — that weight was true maintenance. The cut starts at 2,300 and the weekly trend corrects for anything the estimate misses.
+**Maintenance ≈ 2,700–2,750** — a bottom-up estimate from the measured RMR (1,848 × ~1.47 activity), and the *only* basis for the number, since intake was never logged. The **dead-flat 179.5 lb across Aug–Oct 2026** confirms your weight was *stable* on a normal metabolism (a real maintenance plateau), but not what the calorie figure was — and maintenance at ~188–190 now is somewhat higher than it was at 179.5 anyway. Treat 2,700 as the starting assumption; the weekly trend on the cut is what actually calibrates it.
 
 - Pre-lift (60–90 min before): 30–50g carbs + 30g protein, low fat.
 - Post-lift (within 90 min): 40–60g carbs + 40g protein.
