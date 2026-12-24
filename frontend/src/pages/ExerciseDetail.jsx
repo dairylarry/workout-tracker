@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useProgram } from '../context/ProgramContext'
-import { getTags } from '../lib/dynamodb'
+import { getTags, getExerciseLibrary } from '../lib/dynamodb'
 import { resolveHistoryTags, DEFAULT_TAGS } from '../constants/tags'
 import { bestSetE1RM, LB_PER_KG } from '../lib/e1rm'
 import TagChip from '../components/TagChip'
@@ -22,7 +22,7 @@ export default function ExerciseDetail() {
   const { name } = useParams()
   const exName = decodeURIComponent(name)
   const navigate = useNavigate()
-  const { exerciseLibrary } = useProgram()
+  const { exerciseLibrary, refreshExerciseLibrary } = useProgram()
   const [allTags, setAllTags] = useState([])
   const [visibleCount, setVisibleCount] = useState(10)
 
@@ -30,8 +30,12 @@ export default function ExerciseDetail() {
     async function load() {
       const loaded = await getTags()
       setAllTags(loaded || DEFAULT_TAGS)
+      // Re-fetch the library so history written on leaving a session (tags, new
+      // sets) shows here without an app reload.
+      refreshExerciseLibrary(await getExerciseLibrary())
     }
     load()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const ex = exerciseLibrary.find(e => e.name === exName)
@@ -84,7 +88,12 @@ export default function ExerciseDetail() {
             points={points}
             lineColor="#16a34a"
             mode="connect"
-            renderCaption={p => `${p.date} · ${p.sessionType} · ${p.label} · e1RM ${p.value} lb (${Math.round(p.value / LB_PER_KG)} kg)`}
+            renderCaption={p => (
+              <>
+                <span className="chart-caption-main">e1RM {p.value} lb · {Math.round(p.value / LB_PER_KG)} kg</span>
+                <span className="chart-caption-sub">{p.date} · {p.sessionType} · {p.label}</span>
+              </>
+            )}
           />
           <p className="e1rm-note">
             <strong>Estimated 1-rep max (e1RM):</strong> Projected from the best set.

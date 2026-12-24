@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect } from 'react'
 import { getActiveWorkoutId, setActiveWorkout, getWorkouts, getWorkoutDays, setDayOrder, upsertWorkoutMeta, putSessionType, getExerciseLibrary, putExercise, getCoreRoutines, putCoreRoutine } from '../lib/dynamodb'
 import { DEFAULT_WORKOUT_ID } from '../lib/workouts'
+import { nextExerciseLibrary } from '../lib/exerciseLibrary'
 import { PROGRAM } from '../seeds/programConfigSeed'
 import { EXERCISE_SEED } from '../seeds/exerciseLibrarySeed'
 import { CORE_WORKOUT_SEED } from '../seeds/coreWorkoutLibrarySeed'
@@ -137,7 +138,7 @@ export function ProgramProvider({ children }) {
   }
 
   function refreshExerciseLibrary(lib) {
-    setExerciseLibrary(lib)
+    setExerciseLibrary(prev => nextExerciseLibrary(prev, lib))
   }
 
   return (
