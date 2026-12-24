@@ -102,7 +102,16 @@ export default function ManageWorkouts() {
           {isActive && renameId !== w.workoutId && <span className="mw-workout-active-badge">Active</span>}
         </div>
 
-        {renameId === w.workoutId ? null : (
+        {renameId === w.workoutId ? null : dupId === w.workoutId ? (
+          <div className="mw-rename-form">
+            <div className="mw-subs-label">Duplicate as</div>
+            <input className="mw-input" placeholder="New workout name" value={dupName} onChange={e => setDupName(e.target.value)} autoFocus />
+            <div className="mw-confirm-inline">
+              <button className="mw-confirm-yes" disabled={busy || !dupName.trim()} onClick={() => handleDuplicate(w.workoutId)}>Create</button>
+              <button className="mw-confirm-no" disabled={busy} onClick={() => { setDupId(null); setDupName('') }}>Cancel</button>
+            </div>
+          </div>
+        ) : (
         <div className="mw-workout-card-actions">
           <button className="mw-sub-btn" onClick={() => navigate(`/manage/workouts/${w.workoutId}`)}>Edit</button>
           <button className="mw-sub-btn" onClick={() => startRename(w)}>Rename</button>
@@ -118,23 +127,7 @@ export default function ManageWorkouts() {
             )
           )}
 
-          {dupId === w.workoutId ? (
-            <div className="mw-rename-form">
-              <input
-                className="mw-input"
-                placeholder="New workout name"
-                value={dupName}
-                onChange={e => setDupName(e.target.value)}
-                autoFocus
-              />
-              <div className="mw-confirm-inline">
-                <button className="mw-confirm-yes" disabled={busy || !dupName.trim()} onClick={() => handleDuplicate(w.workoutId)}>Create</button>
-                <button className="mw-confirm-no" disabled={busy} onClick={() => { setDupId(null); setDupName('') }}>Cancel</button>
-              </div>
-            </div>
-          ) : (
-            <button className="mw-sub-btn" onClick={() => { setDupId(w.workoutId); setDupName(`${w.name} (copy)`); setConfirmSwitch(null); setConfirmDelete(null) }}>Duplicate</button>
-          )}
+          <button className="mw-sub-btn" onClick={() => { setDupId(w.workoutId); setDupName(`${w.name} (copy)`); setConfirmSwitch(null); setConfirmDelete(null) }}>Duplicate</button>
 
           {!isActive && (
             confirmDelete === w.workoutId ? (
