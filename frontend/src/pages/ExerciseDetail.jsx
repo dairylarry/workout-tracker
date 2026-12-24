@@ -47,7 +47,15 @@ export default function ExerciseDetail() {
       const value = bestSetE1RM(h)
       if (value == null) continue
       if (!byDate[h.date] || value > byDate[h.date].value) {
-        byDate[h.date] = { date: h.date, value, sessionType: h.sessionType, label: setsLabel(h) }
+        const tags = resolveHistoryTags(h)
+        byDate[h.date] = {
+          date: h.date,
+          value,
+          sessionType: h.sessionType,
+          label: setsLabel(h),
+          tags,
+          muted: tags.includes('deload'),
+        }
       }
     }
     return Object.values(byDate)
@@ -91,7 +99,7 @@ export default function ExerciseDetail() {
             renderCaption={p => (
               <>
                 <span className="chart-caption-main">e1RM {p.value} lb · {Math.round(p.value / LB_PER_KG)} kg</span>
-                <span className="chart-caption-sub">{p.date} · {p.sessionType} · {p.label}</span>
+                <span className="chart-caption-sub">{p.date} · {p.sessionType}{p.tags?.length ? ` · ${p.tags.join(', ')}` : ''} · {p.label}</span>
               </>
             )}
           />

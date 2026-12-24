@@ -109,8 +109,11 @@ export default function WeightChart({ points, lineColor = '#3b82f6', mode = 'tre
       ? trailingAverages(allPoints, rangeDef.smooth).filter(p => p.x >= minX && p.x <= maxX)
       : []
     if (trend.length >= 2) linePath = smoothPath(trend.map(p => ({ x: sx(p.x), y: sy(p.avg) })))
-  } else if (visible.length >= 2) {
-    linePath = straightPath(visible.map(p => ({ x: sx(p.x), y: sy(p.v) })))
+  } else {
+    // Connect only non-muted points (e.g. deloads) so off-trend sessions don't
+    // skew the line, though their dots are still plotted (faded).
+    const lined = visible.filter(p => !p.muted)
+    if (lined.length >= 2) linePath = straightPath(lined.map(p => ({ x: sx(p.x), y: sy(p.v) })))
   }
 
   // Select the dot nearest the tap's x position, so each point has a full
@@ -151,6 +154,7 @@ export default function WeightChart({ points, lineColor = '#3b82f6', mode = 'tre
               cy={sy(p.v)}
               r={isToday ? 4 : 3}
               className={isToday ? 'dot dot-today' : 'dot'}
+              opacity={p.muted ? 0.3 : 1}
               pointerEvents="none"
             />
           )
