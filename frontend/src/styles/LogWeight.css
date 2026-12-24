@@ -101,7 +101,7 @@
 }
 
 .weight-chart-svg .dot {
-  fill: #ccc;
+  fill: #d4d4d4;
 }
 
 .weight-chart-svg .dot-today {
@@ -114,8 +114,11 @@
 }
 
 .weight-chart-svg .trend-line {
-  stroke: #111;
-  stroke-width: 2;
+  stroke: #3b82f6;
+  stroke-width: 2.25;
+  stroke-opacity: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .weight-chart-svg .axis-label {
