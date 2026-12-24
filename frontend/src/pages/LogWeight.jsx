@@ -87,7 +87,12 @@ export default function LogWeight() {
 
       {!loading && entries.length > 0 && (
         <>
-          <WeightChart entries={entries} />
+          <WeightChart
+            points={entries.map(e => ({ date: e.date, value: e.weight, weightUnit: e.weightUnit, timeOfDay: e.timeOfDay }))}
+            lineColor="#3b82f6"
+            mode="trend"
+            renderCaption={p => `${p.date}${p.timeOfDay ? ` · ${TIME_LABELS[p.timeOfDay]}` : ''} · ${p.value} ${p.weightUnit}`}
+          />
           <div className="weight-list recent-list">
             {entries.slice(0, 3).map(entry => (
               <div key={entry.date} className="weight-entry">

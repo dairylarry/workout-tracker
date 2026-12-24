@@ -186,7 +186,16 @@ export default function ExerciseLibrary() {
               <div className="mw-library-item">
                 <div className="mw-library-item-info">
                   <div>
-                    <span className="mw-library-name">{ex.displayName || ex.name}</span>
+                    {!editMode && !deleteMode ? (
+                      <button
+                        className="mw-library-name mw-library-name--link"
+                        onClick={() => navigate(`/manage/library/${encodeURIComponent(ex.name)}`)}
+                      >
+                        {ex.displayName || ex.name}
+                      </button>
+                    ) : (
+                      <span className="mw-library-name">{ex.displayName || ex.name}</span>
+                    )}
                     <span className="mw-library-meta">
                       {ex.muscleGroups?.join(', ')}
                       {ex.family ? ` · ${ex.family}` : ''}

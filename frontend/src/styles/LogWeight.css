@@ -141,6 +141,21 @@
   padding: 2rem 0;
 }
 
+.chart-note {
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+  padding: 1.5rem 0;
+  margin-bottom: 0.5rem;
+}
+
+.e1rm-note {
+  font-size: 0.75rem;
+  color: #666;
+  line-height: 1.4;
+  margin: 0.5rem 0 1rem;
+}
+
 .range-tabs {
   display: flex;
   gap: 0.4rem;

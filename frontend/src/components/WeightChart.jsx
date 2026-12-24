@@ -8,7 +8,6 @@ const RANGES = [
   { key: 'All', label: 'All', days: null, smooth: 28 },
 ]
 
-const TIME_LABELS = { morning: 'morning', afternoon: 'afternoon', night: 'night' }
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 const W = 340
@@ -31,9 +30,13 @@ function formatDay(n, showYear) {
 function trailingAverages(points, windowDays) {
   return points.map(p => {
     const window = points.filter(q => q.x <= p.x && q.x > p.x - windowDays)
-    const avg = window.reduce((s, q) => s + q.weight, 0) / window.length
+    const avg = window.reduce((s, q) => s + q.v, 0) / window.length
     return { x: p.x, avg }
   })
+}
+
+function straightPath(pts) {
+  return pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ')
 }
 
 // Catmull-Rom spline through the points, as cubic beziers, for a smooth curve.
@@ -54,7 +57,7 @@ function smoothPath(pts) {
   return d
 }
 
-export default function WeightChart({ entries }) {
+export default function WeightChart({ points, lineColor = '#3b82f6', mode = 'trend', renderCaption }) {
   const [range, setRange] = useState('4W')
   const [selected, setSelected] = useState(null)
 
@@ -62,8 +65,8 @@ export default function WeightChart({ entries }) {
   const rangeDef = RANGES.find(r => r.key === range)
   const rangeDays = rangeDef.days
 
-  const allPoints = entries
-    .map(e => ({ ...e, x: dayNum(e.date), weight: e.weight }))
+  const allPoints = points
+    .map(p => ({ ...p, x: dayNum(p.date), v: p.value }))
     .sort((a, b) => a.x - b.x)
 
   const maxX = allPoints.length ? Math.max(todayNum, allPoints[allPoints.length - 1].x) : todayNum
@@ -83,9 +86,9 @@ export default function WeightChart({ entries }) {
     )
   }
 
-  const weights = visible.map(p => p.weight)
-  let minW = Math.min(...weights)
-  let maxW = Math.max(...weights)
+  const values = visible.map(p => p.v)
+  let minW = Math.min(...values)
+  let maxW = Math.max(...values)
   const span = maxW - minW
   const padW = span < 1 ? 2 : span * 0.15
   minW -= padW
@@ -98,12 +101,15 @@ export default function WeightChart({ entries }) {
 
   const crossesYears = new Date(minX * 86400000).getUTCFullYear() !== new Date(maxX * 86400000).getUTCFullYear()
 
-  const trend = entries.length >= 7
-    ? trailingAverages(allPoints, rangeDef.smooth).filter(p => p.x >= minX && p.x <= maxX)
-    : []
-  const trendPath = trend.length >= 2
-    ? smoothPath(trend.map(p => ({ x: sx(p.x), y: sy(p.avg) })))
-    : ''
+  let linePath = ''
+  if (mode === 'trend') {
+    const trend = allPoints.length >= 7
+      ? trailingAverages(allPoints, rangeDef.smooth).filter(p => p.x >= minX && p.x <= maxX)
+      : []
+    if (trend.length >= 2) linePath = smoothPath(trend.map(p => ({ x: sx(p.x), y: sy(p.avg) })))
+  } else if (visible.length >= 2) {
+    linePath = straightPath(visible.map(p => ({ x: sx(p.x), y: sy(p.v) })))
+  }
 
   return (
     <div className="weight-chart">
@@ -116,7 +122,7 @@ export default function WeightChart({ entries }) {
         <text x={PAD.left} y={H - 6} className="axis-label" textAnchor="start">{formatDay(minX, crossesYears)}</text>
         <text x={W - PAD.right} y={H - 6} className="axis-label" textAnchor="end">{formatDay(maxX, crossesYears)}</text>
 
-        {trendPath && <path d={trendPath} className="trend-line" fill="none" />}
+        {linePath && <path d={linePath} className="trend-line" style={{ stroke: lineColor }} fill="none" />}
 
         {visible.map(p => {
           const isToday = p.x === todayNum
@@ -124,7 +130,7 @@ export default function WeightChart({ entries }) {
             <circle
               key={p.date}
               cx={sx(p.x)}
-              cy={sy(p.weight)}
+              cy={sy(p.v)}
               r={isToday ? 3.5 : 2.5}
               className={isToday ? 'dot dot-today' : 'dot'}
               onClick={() => setSelected(p)}
@@ -133,14 +139,12 @@ export default function WeightChart({ entries }) {
         })}
 
         {selected && (
-          <circle cx={sx(selected.x)} cy={sy(selected.weight)} r="5" className="dot-selected" fill="none" />
+          <circle cx={sx(selected.x)} cy={sy(selected.v)} r="5" className="dot-selected" fill="none" />
         )}
       </svg>
 
       <div className="chart-caption">
-        {selected
-          ? `${selected.date}${selected.timeOfDay ? ` · ${TIME_LABELS[selected.timeOfDay]}` : ''} · ${selected.weight} ${selected.weightUnit}`
-          : '\u00A0'}
+        {selected ? renderCaption(selected) : '\u00A0'}
       </div>
 
       <RangeTabs range={range} setRange={r => { setRange(r); setSelected(null) }} />

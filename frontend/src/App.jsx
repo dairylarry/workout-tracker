@@ -18,6 +18,7 @@ import SyncOptions from './pages/SyncOptions'
 import WorkoutEditor from './pages/WorkoutEditor'
 import ManageTags from './pages/ManageTags'
 import ExerciseLibrary from './pages/ExerciseLibrary'
+import ExerciseDetail from './pages/ExerciseDetail'
 import AudioTest from './pages/AudioTest'
 import IntervalTimer from './pages/IntervalTimer'
 import IntervalSelect from './pages/IntervalSelect'
@@ -50,6 +51,7 @@ export default function App() {
         <Route path="/sync" element={<SyncOptions />} />
         <Route path="/manage/tags" element={<ManageTags />} />
         <Route path="/manage/library" element={<ExerciseLibrary />} />
+        <Route path="/manage/library/:name" element={<ExerciseDetail />} />
         <Route path="/audio-test" element={<AudioTest />} />
         <Route path="/interval" element={<IntervalTimer />} />
         <Route path="/interval/select" element={<IntervalSelect />} />
