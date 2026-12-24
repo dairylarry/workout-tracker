@@ -22,9 +22,9 @@
 
 **North-star goal:** be lean/"cut" (~9% DXA, abs visible) by **June–July 2027.**
 
-**Current status (baseline, 2026-12-17 DEXA):** 30M, 5'8", body fat **14.7%**, lean tissue 153.1 lb, FFM 160.6 lb, **FFMI 24.8 (25.3 normalized) — at the natural-lifter ceiling**, ALMI 11.5 kg/m² (~97th pct). You are lean and near your muscular ceiling — this block is about *revealing* the physique, not building more. The plan is two cuts separated by a reverse-and-maintain window, run against a measured maintenance of ~2,700–2,750 kcal.
+**Current status (baseline, 2026-12-17 DEXA):** 30M, 5'8", body fat **14.7%**, lean tissue 153.1 lb, FFM 160.6 lb, **FFMI 24.4 (24.9 normalized) — at the natural-lifter ceiling**, ALMI 11.3 kg/m² (~98th pct). You are lean and near your muscular ceiling — this block is about *revealing* the physique, not building more. The plan is two cuts separated by a reverse-and-maintain window, run against a measured maintenance of ~2,700–2,750 kcal.
 
-**Nutrition (Cut 1):** **2,300 kcal/day, flat — 205g protein · 70g fat · 210g carbs.** That's ~400–450/day under maintenance ≈ ~0.8 lb/week of fat at steady state (weeks 1–2 drop faster as holiday water unwinds — not fat). Weigh every morning, judge the 7-day average, and start steering from week 3. Protein is the muscle-retention lever and stays at ~205g daily; carbs weighted toward pre-/post-lift meals. Cut 2 (May–Jun) runs ~2,250. Full targets and the adjustment table are in the Cut Block.
+**Nutrition (Cut 1):** **2,300 kcal/day (flat) and 200–210g protein (200 is a fine floor) are the two hard targets; fat is a ~55–60g floor and carbs are the flexible remainder** (reference split ~205P / 70F / 210C). That's ~400–450/day under maintenance ≈ ~0.8 lb/week of fat at steady state (weeks 1–2 drop faster as holiday water unwinds — not fat). Weigh every morning, judge the 7-day average, and start steering from week 3. Carbs weighted toward pre-/post-lift meals. Cut 2 (May–Jun) runs ~2,250. Full targets and the adjustment table are in the Cut Block.
 
 *The session tables below show the **Jan–Mar cut volumes** — the reductions are already applied. The Cut Block summarizes what was trimmed from the base program; restore those sets in the April maintenance phase.*
 
@@ -219,9 +219,10 @@ Roughly a 15–18% volume reduction. Sessions land at ~55–70 min.
 
 ### Nutrition during the cut
 
-- **2,300 kcal/day, flat** (no calorie cycling). Macros: **205g protein · 70g fat · 210g carbs** (~2,290). Protein is set at the protective end (200–210g) for a lean, advanced lifter in a deficit.
+- **Two hard targets: calories (~2,300/day, flat — no cycling) and protein (200–210g/day — 200 is a fine floor, aim for the range).** Protein is the muscle-retention lever for a lean, advanced lifter in a deficit — hit the floor every day, not just good days.
+- **Fat is a floor (~55–60g/day), not a fixed number** — stay at or above it. **Carbs are the flexible remainder.** Fat and carbs trade freely against each other as long as calories and protein land and fat doesn't *chronically* sit below the floor (one lower-fat day to fit a carby meal is fine). A convenient reference split is ~205P / 70F / 210C (~2,290), but anything from ~60–90g fat with carbs adjusted to match works.
 - Against a maintenance of ~2,700–2,750, that's a ~400–450/day deficit ≈ ~0.8 lb/week of fat at steady state. Expect **weeks 1–2 to drop faster (~3–4 lb)** as the holiday carb/sodium/water bump unwinds — that is not fat.
-- Protein stays at ~205g every day (200–210 range). Carbs weighted toward pre- and post-lift meals — protect those two.
+- **Carbs (whatever's left) weight toward pre- and post-lift meals** — protect those two.
 
 **How to steer:** weigh every morning, judge the **7-day average** only. Ignore weeks 1–2. From week 3, check every 2 weeks:
 
@@ -358,7 +359,7 @@ The April maintenance block starts from the **exact Fall 2026 template** (same s
 - Waist at the navel, same time of day — the cross-check when the scale gets noisy.
 - Photos monthly, same lighting and time of day.
 - **DEXA — 4-scan package, ≥6–8 weeks apart:**
-  - #1 — **2026-12-17**, baseline (done): 14.7%, 153.1 lb lean, FFM 160.6 lb, FFMI 24.8 (25.3 normalized), ALMI 11.5.
+  - #1 — **2026-12-17**, baseline (done): 14.7%, 153.1 lb lean, FFM 160.6 lb, FFMI 24.4 (24.9 normalized), ALMI 11.3. *(Height-normalized indices here use 68 in for consistency across our planning. The BodySpec report itself prints FFMI 24.8 / 25.3 and ALMI 11.5 at the subject-corrected 67.5 in — raw measured values, body fat % / lean / FFM, use no height and are identical either way.)*
   - #2 — **~Sat Mar 27, 2027**, end of Cut 1 (last lift Thu Mar 25).
   - #3 — **~Sat Jun 26, 2027**, end of Cut 2.
   - #4 — spare/buffer.
