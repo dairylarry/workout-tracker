@@ -365,6 +365,21 @@ The April maintenance block starts from the **exact Fall 2026 template** (same s
   - **Rescan protocol:** standardize morning/fasted/hydrated, maintain daily creatine through all scans, empty bladder/bowel, same location, **no training in the 24h before** (the Dec 17 scan had heavy squats/RDLs 30 min prior — low impact, but standardize to rested).
 - Minor left/right leg asymmetry on the baseline (R leg lean +1.1 lb / 4.2%, below the 2 lb concern threshold) — likely table positioning; recheck on scan #2, no action unless it recurs.
 
+**Staying strong on the cut** (fatigue management — *not* plateau management)
+
+Feeling flat or weak in a deficit is expected — it's low glycogen and reduced recovery, not lost muscle. Log your top-set reps; the number is usually fine even when the feeling isn't. These levers improve how you feel and perform **without touching the deficit:**
+
+- **Fuel the session, not the day.** Front-load carbs around training — a real pre-lift meal (30–50g carbs, 60–90 min out) and post-lift carbs. Same calories, just timed so the bar feels heavy less often. Biggest in-session lever.
+- **Caffeine pre-training** — a free way to mask fatigue and hit your numbers; not so late it costs you sleep.
+- **Keep creatine daily** — it buffers strength loss in a deficit (you're on it for the scan protocol anyway).
+- **Salt and hydrate.** Low-carb *and* low-sodium is what makes you feel flat — salt your food, drink enough.
+- **Don't train to failure.** 5s PRO and RIR 2/1 exist so you never grind; going to failure in a deficit digs a recovery hole that makes the *next* session feel worse. This is the main driver of the "weak all the time" spiral.
+- **Sleep 7–9h** — the cheapest strength and appetite control you have on a cut.
+
+If you're genuinely dragging for **2+ consecutive weeks** (not one off day), that's the plan's cue to ease the deficit (+100–150 kcal) or pull a deload forward — a prescribed correction, not a failure.
+
+*This is fatigue management. For a lift that has stopped progressing in the building phases, use Plateau management below — and remember a stall during the cut is expected and is not a plateau.*
+
 **Plateau management**
 
 Work through these in order. Most plateaus are fixed by the first two.
