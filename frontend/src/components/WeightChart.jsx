@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { getToday } from '../lib/date'
 
 const RANGES = [
@@ -60,6 +60,7 @@ function smoothPath(pts) {
 export default function WeightChart({ points, lineColor = '#3b82f6', mode = 'trend', renderCaption }) {
   const [range, setRange] = useState('4W')
   const [selected, setSelected] = useState(null)
+  const svgRef = useRef(null)
 
   const todayNum = dayNum(getToday())
   const rangeDef = RANGES.find(r => r.key === range)
@@ -81,6 +82,7 @@ export default function WeightChart({ points, lineColor = '#3b82f6', mode = 'tre
     return (
       <div className="weight-chart">
         <p className="chart-empty">No entries in this range.</p>
+        <div className="chart-caption">{'\u00A0'}</div>
         <RangeTabs range={range} setRange={r => { setRange(r); setSelected(null) }} />
       </div>
     )
@@ -111,32 +113,46 @@ export default function WeightChart({ points, lineColor = '#3b82f6', mode = 'tre
     linePath = straightPath(visible.map(p => ({ x: sx(p.x), y: sy(p.v) })))
   }
 
+  // Select the dot nearest the tap's x position, so each point has a full
+  // vertical column as its hit area (no overlapping hit circles to mis-fire).
+  function handleTap(e) {
+    const svg = svgRef.current
+    if (!svg) return
+    const rect = svg.getBoundingClientRect()
+    const tapX = ((e.clientX - rect.left) / rect.width) * W
+    let nearest = null
+    let best = Infinity
+    for (const p of visible) {
+      const d = Math.abs(sx(p.x) - tapX)
+      if (d < best) { best = d; nearest = p }
+    }
+    setSelected(nearest)
+  }
+
   return (
     <div className="weight-chart">
-      <svg viewBox={`0 0 ${W} ${H}`} className="weight-chart-svg" role="img">
-        <rect x="0" y="0" width={W} height={H} fill="transparent" onClick={() => setSelected(null)} />
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="weight-chart-svg" role="img" onClick={handleTap}>
+        <rect x="0" y="0" width={W} height={H} fill="transparent" />
 
-        <text x={PAD.left - 4} y={sy(maxW - padW) + 3} className="axis-label" textAnchor="end">{Math.round(maxW - padW)}</text>
-        <text x={PAD.left - 4} y={sy(minW + padW) + 3} className="axis-label" textAnchor="end">{Math.round(minW + padW)}</text>
+        <text x={PAD.left - 4} y={sy(maxW - padW) + 3} className="axis-label" textAnchor="end" pointerEvents="none">{Math.round(maxW - padW)}</text>
+        <text x={PAD.left - 4} y={sy(minW + padW) + 3} className="axis-label" textAnchor="end" pointerEvents="none">{Math.round(minW + padW)}</text>
 
-        <text x={PAD.left} y={H - 6} className="axis-label" textAnchor="start">{formatDay(minX, crossesYears)}</text>
-        <text x={W - PAD.right} y={H - 6} className="axis-label" textAnchor="end">{formatDay(maxX, crossesYears)}</text>
+        <text x={PAD.left} y={H - 6} className="axis-label" textAnchor="start" pointerEvents="none">{formatDay(minX, crossesYears)}</text>
+        <text x={W - PAD.right} y={H - 6} className="axis-label" textAnchor="end" pointerEvents="none">{formatDay(maxX, crossesYears)}</text>
 
-        {linePath && <path d={linePath} className="trend-line" style={{ stroke: lineColor }} fill="none" />}
+        {linePath && <path d={linePath} className="trend-line" style={{ stroke: lineColor }} fill="none" pointerEvents="none" />}
 
         {visible.map(p => {
           const isToday = p.x === todayNum
           return (
-            <g key={p.date}>
-              <circle cx={sx(p.x)} cy={sy(p.v)} r="7" fill="transparent" onClick={() => setSelected(p)} />
-              <circle
-                cx={sx(p.x)}
-                cy={sy(p.v)}
-                r={isToday ? 4 : 3}
-                className={isToday ? 'dot dot-today' : 'dot'}
-                pointerEvents="none"
-              />
-            </g>
+            <circle
+              key={p.date}
+              cx={sx(p.x)}
+              cy={sy(p.v)}
+              r={isToday ? 4 : 3}
+              className={isToday ? 'dot dot-today' : 'dot'}
+              pointerEvents="none"
+            />
           )
         })}
 
