@@ -87,6 +87,97 @@
   font-size: 0.9rem;
 }
 
+.weight-chart {
+  margin-bottom: 1rem;
+}
+
+.weight-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.weight-chart-svg .dot {
+  fill: #ccc;
+}
+
+.weight-chart-svg .dot-today {
+  fill: #111;
+}
+
+.weight-chart-svg .dot-selected {
+  stroke: #111;
+  stroke-width: 2;
+}
+
+.weight-chart-svg .trend-line {
+  stroke: #111;
+  stroke-width: 2;
+}
+
+.weight-chart-svg .axis-label {
+  fill: #999;
+  font-size: 9px;
+}
+
+.chart-caption {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #555;
+  min-height: 1.1rem;
+  margin-top: 0.4rem;
+}
+
+.chart-empty {
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+  padding: 2rem 0;
+}
+
+.range-tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.range-tab {
+  flex: 1;
+  padding: 0.5rem;
+  min-height: 44px;
+  font-size: 0.85rem;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #555;
+  border-radius: 4px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.range-tab.active {
+  border-color: #111;
+  background: #111;
+  color: #fff;
+  font-weight: 600;
+}
+
+.see-all-btn {
+  display: block;
+  width: 100%;
+  padding: 0.65rem;
+  min-height: 44px;
+  font-size: 0.85rem;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #111;
+  border-radius: 4px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
 .weight-list {
   display: flex;
   flex-direction: column;

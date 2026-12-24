@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getToday } from '../lib/date'
-import { putBodyweight, deleteBodyweight, getAllBodyweights } from '../lib/dynamodb'
+import { putBodyweight, getAllBodyweights } from '../lib/dynamodb'
+import WeightChart from '../components/WeightChart'
 import '../styles/LogWeight.css'
 
 function getTimeOfDay() {
@@ -11,8 +12,6 @@ function getTimeOfDay() {
   return 'night'
 }
 
-const TIME_LABELS = { morning: 'morning', afternoon: 'afternoon', night: 'night' }
-
 export default function LogWeight() {
   const navigate = useNavigate()
   const [date, setDate] = useState(getToday())
@@ -20,7 +19,6 @@ export default function LogWeight() {
   const [unit, setUnit] = useState('lbs')
   const [entries, setEntries] = useState([])
   const [loading, setLoading] = useState(true)
-  const [deleteMode, setDeleteMode] = useState(false)
 
   useEffect(() => {
     async function load() {
@@ -46,11 +44,6 @@ export default function LogWeight() {
         .sort((a, b) => b.date.localeCompare(a.date))
     })
     setWeight('')
-  }
-
-  async function handleDelete(entryDate) {
-    await deleteBodyweight(entryDate)
-    setEntries(prev => prev.filter(e => e.date !== entryDate))
   }
 
   return (
@@ -92,22 +85,9 @@ export default function LogWeight() {
 
       {!loading && entries.length > 0 && (
         <>
-          <div className="weight-list">
-            {entries.map(entry => (
-              <div key={entry.date} className="weight-entry">
-                <span>{entry.date}{entry.timeOfDay ? ` · ${TIME_LABELS[entry.timeOfDay]}` : ''}</span>
-                <span className="weight-value">{entry.weight} {entry.weightUnit}</span>
-                {deleteMode && (
-                  <button className="delete-x" onClick={() => handleDelete(entry.date)}>✕</button>
-                )}
-              </div>
-            ))}
-          </div>
-          <button
-            className="delete-mode-btn"
-            onClick={() => setDeleteMode(!deleteMode)}
-          >
-            {deleteMode ? 'Done' : 'Delete entries'}
+          <WeightChart entries={entries} />
+          <button className="see-all-btn" onClick={() => navigate('/weight/all')}>
+            See all →
           </button>
         </>
       )}

@@ -10,6 +10,7 @@ import SessionDetail from './pages/SessionDetail'
 import Plan from './pages/Plan'
 import DoubleProgression from './pages/DoubleProgression'
 import LogWeight from './pages/LogWeight'
+import WeightList from './pages/WeightList'
 import FiveThreeOneConfig from './pages/FiveThreeOneConfig'
 import ManageWorkout from './pages/ManageWorkout'
 import ManageWorkouts from './pages/ManageWorkouts'
@@ -41,6 +42,7 @@ export default function App() {
         <Route path="/plan" element={<Plan />} />
         <Route path="/progression" element={<DoubleProgression />} />
         <Route path="/weight" element={<LogWeight />} />
+        <Route path="/weight/all" element={<WeightList />} />
         <Route path="/531" element={<FiveThreeOneConfig />} />
         <Route path="/manage" element={<ManageWorkout />} />
         <Route path="/manage/workouts" element={<ManageWorkouts />} />
