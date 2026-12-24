@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import planContent from '../data/fall-2026.md?raw'
+import planContent from '../data/winter-2027.md?raw'
 import '../styles/Plan.css'
 
 export default function Plan() {
