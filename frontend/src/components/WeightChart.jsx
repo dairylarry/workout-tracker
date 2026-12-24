@@ -80,8 +80,8 @@ export default function WeightChart({ points, lineColor = '#3b82f6', mode = 'tre
   if (visible.length === 0) {
     return (
       <div className="weight-chart">
-        <RangeTabs range={range} setRange={r => { setRange(r); setSelected(null) }} />
         <p className="chart-empty">No entries in this range.</p>
+        <RangeTabs range={range} setRange={r => { setRange(r); setSelected(null) }} />
       </div>
     )
   }

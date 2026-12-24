@@ -134,19 +134,19 @@
   margin-top: 0.4rem;
 }
 
-.chart-empty {
-  text-align: center;
-  color: #888;
-  font-size: 0.85rem;
-  padding: 2rem 0;
-}
-
+.chart-empty,
 .chart-note {
   text-align: center;
   color: #888;
   font-size: 0.85rem;
-  padding: 1.5rem 0;
-  margin-bottom: 0.5rem;
+  padding: 1.5rem 1rem;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.chart-note {
+  margin-bottom: 1rem;
 }
 
 .e1rm-note {
