@@ -12,6 +12,8 @@ function getTimeOfDay() {
   return 'night'
 }
 
+const TIME_LABELS = { morning: 'morning', afternoon: 'afternoon', night: 'night' }
+
 export default function LogWeight() {
   const navigate = useNavigate()
   const [date, setDate] = useState(getToday())
@@ -86,6 +88,14 @@ export default function LogWeight() {
       {!loading && entries.length > 0 && (
         <>
           <WeightChart entries={entries} />
+          <div className="weight-list recent-list">
+            {entries.slice(0, 3).map(entry => (
+              <div key={entry.date} className="weight-entry">
+                <span>{entry.date}{entry.timeOfDay ? ` · ${TIME_LABELS[entry.timeOfDay]}` : ''}</span>
+                <span className="weight-value">{entry.weight} {entry.weightUnit}</span>
+              </div>
+            ))}
+          </div>
           <button className="see-all-btn" onClick={() => navigate('/weight/all')}>
             See all →
           </button>

@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { getToday } from '../lib/date'
 
 const RANGES = [
-  { key: '4W', label: '4W', days: 28 },
-  { key: '3M', label: '3M', days: 91 },
-  { key: '1Y', label: '1Y', days: 365 },
-  { key: 'All', label: 'All', days: null },
+  { key: '4W', label: '4W', days: 28, smooth: 7 },
+  { key: '3M', label: '3M', days: 91, smooth: 14 },
+  { key: '1Y', label: '1Y', days: 365, smooth: 28 },
+  { key: 'All', label: 'All', days: null, smooth: 28 },
 ]
 
 const TIME_LABELS = { morning: 'morning', afternoon: 'afternoon', night: 'night' }
@@ -22,14 +22,15 @@ function dayNum(dateStr) {
   return Math.floor(Date.UTC(y, m - 1, d) / 86400000)
 }
 
-function formatDay(n) {
+function formatDay(n, showYear) {
   const d = new Date(n * 86400000)
-  return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`
+  const base = `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`
+  return showYear ? `${base} '${String(d.getUTCFullYear()).slice(-2)}` : base
 }
 
-function trailingAverages(points) {
+function trailingAverages(points, windowDays) {
   return points.map(p => {
-    const window = points.filter(q => q.x <= p.x && q.x > p.x - 7)
+    const window = points.filter(q => q.x <= p.x && q.x > p.x - windowDays)
     const avg = window.reduce((s, q) => s + q.weight, 0) / window.length
     return { x: p.x, avg }
   })
@@ -40,18 +41,20 @@ export default function WeightChart({ entries }) {
   const [selected, setSelected] = useState(null)
 
   const todayNum = dayNum(getToday())
-  const rangeDays = RANGES.find(r => r.key === range).days
+  const rangeDef = RANGES.find(r => r.key === range)
+  const rangeDays = rangeDef.days
 
   const allPoints = entries
     .map(e => ({ ...e, x: dayNum(e.date), weight: e.weight }))
     .sort((a, b) => a.x - b.x)
 
   const maxX = allPoints.length ? Math.max(todayNum, allPoints[allPoints.length - 1].x) : todayNum
-  const minX = rangeDays == null
-    ? (allPoints.length ? allPoints[0].x : maxX - 7)
-    : maxX - rangeDays
+  const windowStart = rangeDays == null ? -Infinity : maxX - rangeDays
+  const visible = allPoints.filter(p => p.x >= windowStart && p.x <= maxX)
 
-  const visible = allPoints.filter(p => p.x >= minX && p.x <= maxX)
+  // Fit the x-axis to the data actually present in the window, so points
+  // span the full width instead of bunching against the right edge.
+  const minX = visible.length ? visible[0].x : maxX - 7
 
   if (visible.length === 0) {
     return (
@@ -75,8 +78,10 @@ export default function WeightChart({ entries }) {
   const sx = x => PAD.left + ((x - minX) / domX) * PLOT_W
   const sy = w => PAD.top + (1 - (w - minW) / domY) * PLOT_H
 
+  const crossesYears = new Date(minX * 86400000).getUTCFullYear() !== new Date(maxX * 86400000).getUTCFullYear()
+
   const trend = entries.length >= 7
-    ? trailingAverages(allPoints).filter(p => p.x >= minX && p.x <= maxX)
+    ? trailingAverages(allPoints, rangeDef.smooth).filter(p => p.x >= minX && p.x <= maxX)
     : []
   const trendPath = trend.length >= 2
     ? trend.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.x).toFixed(1)} ${sy(p.avg).toFixed(1)}`).join(' ')
@@ -90,8 +95,8 @@ export default function WeightChart({ entries }) {
         <text x={PAD.left - 4} y={sy(maxW - padW) + 3} className="axis-label" textAnchor="end">{Math.round(maxW - padW)}</text>
         <text x={PAD.left - 4} y={sy(minW + padW) + 3} className="axis-label" textAnchor="end">{Math.round(minW + padW)}</text>
 
-        <text x={PAD.left} y={H - 6} className="axis-label" textAnchor="start">{formatDay(minX)}</text>
-        <text x={W - PAD.right} y={H - 6} className="axis-label" textAnchor="end">{formatDay(maxX)}</text>
+        <text x={PAD.left} y={H - 6} className="axis-label" textAnchor="start">{formatDay(minX, crossesYears)}</text>
+        <text x={W - PAD.right} y={H - 6} className="axis-label" textAnchor="end">{formatDay(maxX, crossesYears)}</text>
 
         {trendPath && <path d={trendPath} className="trend-line" fill="none" />}
 

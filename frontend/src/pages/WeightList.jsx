@@ -10,6 +10,7 @@ export default function WeightList() {
   const [entries, setEntries] = useState([])
   const [loading, setLoading] = useState(true)
   const [deleteMode, setDeleteMode] = useState(false)
+  const [visibleCount, setVisibleCount] = useState(25)
 
   useEffect(() => {
     async function load() {
@@ -44,7 +45,7 @@ export default function WeightList() {
       {!loading && entries.length > 0 && (
         <>
           <div className="weight-list">
-            {entries.map(entry => (
+            {entries.slice(0, visibleCount).map(entry => (
               <div key={entry.date} className="weight-entry">
                 <span>{entry.date}{entry.timeOfDay ? ` · ${TIME_LABELS[entry.timeOfDay]}` : ''}</span>
                 <span className="weight-value">{entry.weight} {entry.weightUnit}</span>
@@ -54,6 +55,16 @@ export default function WeightList() {
               </div>
             ))}
           </div>
+          {visibleCount < entries.length && (
+            <div className="show-more-row">
+              <button className="show-more-btn" onClick={() => setVisibleCount(c => c + 25)}>
+                Show more
+              </button>
+              <button className="show-more-btn" onClick={() => setVisibleCount(entries.length)}>
+                Show all
+              </button>
+            </div>
+          )}
           <button
             className="delete-mode-btn"
             onClick={() => setDeleteMode(!deleteMode)}

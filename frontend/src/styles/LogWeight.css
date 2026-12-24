@@ -164,6 +164,29 @@
   font-weight: 600;
 }
 
+.recent-list {
+  margin-bottom: 0.5rem;
+}
+
+.show-more-row {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.show-more-btn {
+  flex: 1;
+  padding: 0.6rem;
+  min-height: 44px;
+  font-size: 0.85rem;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #111;
+  border-radius: 4px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
 .see-all-btn {
   display: block;
   width: 100%;
