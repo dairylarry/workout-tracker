@@ -90,6 +90,7 @@ export default function ManageTags() {
         {activeMeta?.name && (
           <div className="mt-row mt-row--locked">
             <span className="workout-chip" style={activeMeta.color ? { color: activeMeta.color.text } : undefined}>{activeMeta.name}</span>
+            <span className="mt-locked-label">Built-in</span>
           </div>
         )}
         {ordered.map(tag => isSystemTag(tag) ? (
