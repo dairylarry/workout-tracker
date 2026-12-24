@@ -6,6 +6,8 @@ export default defineConfig({
   test: {
     environment: 'node',
   },
+  // Allow importing plan markdown from the repo-root markdown/ folder (one source of truth).
+  server: { fs: { allow: ['..'] } },
   plugins: [
     react(),
     VitePWA({

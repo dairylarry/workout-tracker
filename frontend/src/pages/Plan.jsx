@@ -1,7 +1,8 @@
 import { useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import planContent from '../data/winter-2027.md?raw'
+import remarkBreaks from 'remark-breaks'
+import planContent from '../../../markdown/winter-2027.md?raw'
 import '../styles/Plan.css'
 
 export default function Plan() {
@@ -10,7 +11,7 @@ export default function Plan() {
     <div className="plan">
       <button className="back" onClick={() => navigate('/')}>← Back</button>
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[remarkGfm, remarkBreaks]}
         components={{
           table({ node, ...props }) {
             return <div className="table-wrap"><table {...props} /></div>
