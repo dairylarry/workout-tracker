@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { buildExerciseHistoryOps } from '../lib/sessionSync'
+import { buildExerciseHistoryOps, buildHistoryEntry } from '../lib/sessionSync'
 
 const DATE = '2026-11-01'
 const SESSION_TYPE = 'lower-a'
@@ -107,5 +107,50 @@ describe('buildExerciseHistoryOps', () => {
     const ops = buildExerciseHistoryOps([next], [prev], { date: DATE, sessionType: SESSION_TYPE, tags: [] })
     expect(ops[0]).toMatchObject({ op: 'remove', name: 't-bar-row-1790353668642' })
     expect(ops[1]).toMatchObject({ op: 'update', name: 'chest-supported-db-row-1790000000000' })
+  })
+})
+
+describe('buildHistoryEntry — session tags land in exercise history', () => {
+  const base = { date: DATE, sessionType: SESSION_TYPE, slotIndex: 0, sets: SETS, weightUnit: 'lbs' }
+
+  it('stamps the session tags onto the history entry', () => {
+    const entry = buildHistoryEntry({ ...base, tags: ['equinox'] })
+    expect(entry.tags).toEqual(['equinox'])
+  })
+
+  it('stamps multiple tags', () => {
+    const entry = buildHistoryEntry({ ...base, tags: ['crunch', 'equinox'] })
+    expect(entry.tags).toEqual(['crunch', 'equinox'])
+  })
+
+  it('adds the legacy deload flag when the deload tag is present', () => {
+    const entry = buildHistoryEntry({ ...base, tags: ['deload'] })
+    expect(entry).toMatchObject({ deload: true, tags: ['deload'] })
+  })
+
+  it('writes no tags/deload keys when the session has no tags (so untagging clears them)', () => {
+    const entry = buildHistoryEntry({ ...base, tags: [] })
+    expect(entry).not.toHaveProperty('tags')
+    expect(entry).not.toHaveProperty('deload')
+  })
+
+  it('defaults to empty tags when none are passed', () => {
+    const entry = buildHistoryEntry({ ...base })
+    expect(entry).not.toHaveProperty('tags')
+  })
+
+  it('keys supplemental entries by supplemental:true instead of slotIndex', () => {
+    const entry = buildHistoryEntry({ ...base, supplemental: true, tags: ['equinox'] })
+    expect(entry).toMatchObject({ supplemental: true, tags: ['equinox'] })
+    expect(entry).not.toHaveProperty('slotIndex')
+  })
+
+  it('persists sets as weight/reps/rir and drops empty sets', () => {
+    const entry = buildHistoryEntry({
+      ...base,
+      sets: [{ weight: '225', reps: '5', rir: '2' }, { weight: '', reps: '', rir: '' }],
+      tags: [],
+    })
+    expect(entry.sets).toEqual([{ weight: '225', reps: '5', rir: '2' }])
   })
 })

@@ -127,19 +127,21 @@ export default function WeightChart({ points, lineColor = '#3b82f6', mode = 'tre
         {visible.map(p => {
           const isToday = p.x === todayNum
           return (
-            <circle
-              key={p.date}
-              cx={sx(p.x)}
-              cy={sy(p.v)}
-              r={isToday ? 3.5 : 2.5}
-              className={isToday ? 'dot dot-today' : 'dot'}
-              onClick={() => setSelected(p)}
-            />
+            <g key={p.date}>
+              <circle cx={sx(p.x)} cy={sy(p.v)} r="7" fill="transparent" onClick={() => setSelected(p)} />
+              <circle
+                cx={sx(p.x)}
+                cy={sy(p.v)}
+                r={isToday ? 4 : 3}
+                className={isToday ? 'dot dot-today' : 'dot'}
+                pointerEvents="none"
+              />
+            </g>
           )
         })}
 
         {selected && (
-          <circle cx={sx(selected.x)} cy={sy(selected.v)} r="5" className="dot-selected" fill="none" />
+          <circle cx={sx(selected.x)} cy={sy(selected.v)} r="6" className="dot-selected" fill="none" pointerEvents="none" />
         )}
       </svg>
 

@@ -186,7 +186,7 @@ export default function ExerciseLibrary() {
               <div className="mw-library-item">
                 <div className="mw-library-item-info">
                   <div>
-                    {!editMode && !deleteMode && hasHistory ? (
+                    {!editMode && !deleteMode && hasHistory && !EXERCISES_531.includes(ex.name) ? (
                       <button
                         className="mw-library-name mw-library-name--link"
                         onClick={() => navigate(`/manage/library/${encodeURIComponent(ex.name)}`)}

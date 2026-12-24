@@ -5,6 +5,7 @@ import NoteRenderer from '../components/NoteRenderer'
 import { getSession, putSession, updateSessionExercises, updateSessionField, getRecentSessions, get531Config, updateExerciseHistory, removeExerciseHistoryEntry, getTags, putTags } from '../lib/dynamodb'
 import { getSetsForWeek, getDeloadSets, getTMTestSets, WEEK_LABELS } from '../lib/fiveThreeOne'
 import { getRangeRir } from '../lib/exerciseRanges'
+import { buildHistoryEntry } from '../lib/sessionSync'
 import { EXERCISE_FAMILIES } from '../constants/exerciseEnums'
 import { getDisplayName, enrichExercise } from '../constants/exercises'
 import { DEFAULT_TAGS, resolveSessionTags, resolveHistoryTags } from '../constants/tags'
@@ -123,6 +124,10 @@ export default function ActiveSession() {
   exercisesRef.current = exercises
   const notesRef = useRef(notes)
   notesRef.current = notes
+  // Ref so history writes from stale effect closures (unmount/visibility/unload)
+  // read the current tags instead of the initial empty value.
+  const sessionTagsRef = useRef(sessionTags)
+  sessionTagsRef.current = sessionTags
 
   // Shared function to write exercise history to DynamoDB
   function writeExerciseHistory(currentExercises) {
@@ -135,7 +140,6 @@ export default function ActiveSession() {
       if (!hasSets) return []
 
       const ops = []
-      const dedupeKey = isSupplemental ? { supplemental: true } : { slotIndex }
 
       if (!isSupplemental) {
         // If swapped: always clean up the original exercise's entry for this slot/date
@@ -161,17 +165,16 @@ export default function ActiveSession() {
       // Update ref to track what we're about to write
       lastHistoryNameRef.current[slotIndex] = currentName
 
-      ops.push(updateExerciseHistory(currentName, {
+      ops.push(updateExerciseHistory(currentName, buildHistoryEntry({
         date,
         sessionType,
-        ...dedupeKey,
-        sets: ex.sets.filter(s => s.weight || s.reps).map(s => ({ weight: s.weight, reps: s.reps, rir: s.rir })),
-        weightUnit: ex.weightUnit || 'lbs',
-        // Legacy: keep writing deload field so pre-tag clients can still read history
-        ...(sessionTags.includes('deload') && { deload: true }),
-        ...(sessionTags.length && { tags: sessionTags }),
-        ...(ex.note && { note: ex.note }),
-      }))
+        slotIndex,
+        supplemental: isSupplemental,
+        sets: ex.sets,
+        weightUnit: ex.weightUnit,
+        tags: sessionTagsRef.current,
+        note: ex.note,
+      })))
 
       return ops
     })

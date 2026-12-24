@@ -139,13 +139,23 @@
   text-align: center;
   color: #888;
   font-size: 0.85rem;
-  padding: 1.5rem 1rem;
   border: 1px solid #eee;
   border-radius: 4px;
   background: #fff;
 }
 
+/* Match the SVG's viewBox ratio so the range tabs don't shift when a range
+   has no data. */
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 340 / 200;
+  padding: 1rem;
+}
+
 .chart-note {
+  padding: 1.5rem 1rem;
   margin-bottom: 1rem;
 }
 

@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useProgram } from '../context/ProgramContext'
 import { getTags } from '../lib/dynamodb'
 import { resolveHistoryTags, DEFAULT_TAGS } from '../constants/tags'
-import { bestSetE1RM } from '../lib/e1rm'
+import { bestSetE1RM, LB_PER_KG } from '../lib/e1rm'
 import TagChip from '../components/TagChip'
 import WeightChart from '../components/WeightChart'
 import '../styles/ManageWorkout.css'
@@ -84,11 +84,13 @@ export default function ExerciseDetail() {
             points={points}
             lineColor="#16a34a"
             mode="connect"
-            renderCaption={p => `${p.date} · ${p.sessionType} · ${p.label} · e1RM ${p.value}`}
+            renderCaption={p => `${p.date} · ${p.sessionType} · ${p.label} · e1RM ${p.value} lb (${Math.round(p.value / LB_PER_KG)} kg)`}
           />
           <p className="e1rm-note">
-            <strong>Estimated 1RM (e1RM):</strong> Projected one-rep max from the best set.
+            <strong>Estimated 1-rep max (e1RM):</strong> Projected from the best set.
             Enables rough comparison across rep schemes (e.g., 135 lb × 8 ≈ 145 lb × 5).
+            <br />
+            Formula: e1RM = weight × (1 + reps / 30)
           </p>
         </>
       ) : (
