@@ -259,8 +259,10 @@ export default function WorkoutEditor() {
   return (
     <div className="manage-workout">
       <button className="back" onClick={() => navigate('/manage/workouts')}>← Back</button>
-      <h2>{meta?.name || workoutId}</h2>
-      {meta?.description && <p className="mw-workout-meta">{meta.description}</p>}
+      <div className="mw-page-header">
+        <h2>{meta?.name || workoutId}</h2>
+        {meta?.description && <p className="mw-workout-meta">{meta.description}</p>}
+      </div>
 
       {rearrange ? (
         <div className="mw-rearrange">

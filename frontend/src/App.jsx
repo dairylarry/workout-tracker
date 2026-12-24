@@ -16,6 +16,7 @@ import ManageWorkout from './pages/ManageWorkout'
 import ManageWorkouts from './pages/ManageWorkouts'
 import SyncOptions from './pages/SyncOptions'
 import WorkoutEditor from './pages/WorkoutEditor'
+import WorkoutView from './pages/WorkoutView'
 import ManageTags from './pages/ManageTags'
 import ExerciseLibrary from './pages/ExerciseLibrary'
 import ExerciseDetail from './pages/ExerciseDetail'
@@ -47,7 +48,8 @@ export default function App() {
         <Route path="/531" element={<FiveThreeOneConfig />} />
         <Route path="/manage" element={<ManageWorkout />} />
         <Route path="/manage/workouts" element={<ManageWorkouts />} />
-        <Route path="/manage/workouts/:workoutId" element={<WorkoutEditor />} />
+        <Route path="/manage/workouts/:workoutId" element={<WorkoutView />} />
+        <Route path="/manage/workouts/:workoutId/edit" element={<WorkoutEditor />} />
         <Route path="/sync" element={<SyncOptions />} />
         <Route path="/manage/tags" element={<ManageTags />} />
         <Route path="/manage/library" element={<ExerciseLibrary />} />

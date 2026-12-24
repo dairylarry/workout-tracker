@@ -9,6 +9,21 @@
   margin-bottom: 1.5rem;
 }
 
+/* Stacked page header (workout name + description) with tight title-to-
+   description spacing and a clear gap before the content below. */
+.mw-page-header {
+  margin-bottom: 1.5rem;
+}
+
+.mw-page-header h2 {
+  margin-bottom: 0;
+}
+
+.mw-page-header .mw-workout-meta {
+  display: block;
+  margin: 0.3rem 0 0;
+}
+
 /* Active-workout header + All Workouts entry point */
 .mw-active-header {
   display: flex;
@@ -68,6 +83,19 @@
 .mw-workout-name {
   font-weight: 600;
   font-size: 1rem;
+}
+
+.mw-workout-name--link {
+  display: block;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #111;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .mw-workout-name-input {

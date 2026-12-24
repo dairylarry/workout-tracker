@@ -26,7 +26,7 @@ export default function ManageWorkouts() {
       const id = await createWorkout({ name: newName.trim(), description: newDesc.trim(), days: [] })
       await refreshWorkouts()
       setNewOpen(false); setNewName(''); setNewDesc('')
-      navigate(`/manage/workouts/${id}`)
+      navigate(`/manage/workouts/${id}/edit`)
     } finally { setBusy(false) }
   }
 
@@ -94,7 +94,7 @@ export default function ManageWorkouts() {
               </>
             ) : (
               <>
-                <span className="mw-workout-name">{w.name}</span>
+                <button className="mw-workout-name mw-workout-name--link" onClick={() => navigate(`/manage/workouts/${w.workoutId}`)}>{w.name}</button>
                 {w.description && <span className="mw-workout-meta">{w.description}</span>}
               </>
             )}
@@ -113,7 +113,7 @@ export default function ManageWorkouts() {
           </div>
         ) : (
         <div className="mw-workout-card-actions">
-          <button className="mw-sub-btn" onClick={() => navigate(`/manage/workouts/${w.workoutId}`)}>Edit</button>
+          <button className="mw-sub-btn" onClick={() => navigate(`/manage/workouts/${w.workoutId}/edit`)}>Edit</button>
           <button className="mw-sub-btn" onClick={() => startRename(w)}>Rename</button>
           {!isActive && (
             confirmSwitch === w.workoutId ? (

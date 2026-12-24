@@ -26,7 +26,7 @@ export default function ManageWorkout() {
       </div>
 
       <div className="mw-actions">
-        <button className="mw-edit-btn" onClick={() => navigate(`/manage/workouts/${program.workoutId}`)}>Edit Current Workout</button>
+        <button className="mw-edit-btn" onClick={() => navigate(`/manage/workouts/${program.workoutId}/edit`)}>Edit Current Workout</button>
         <button className="mw-nav-btn" onClick={() => navigate('/manage/tags')}>Manage Tags</button>
       </div>
 
