@@ -37,6 +37,16 @@
   padding: 0.6rem 0.75rem;
 }
 
+.mt-row--locked {
+  background: #fafafa;
+}
+
+.mt-locked-label {
+  font-size: 0.72rem;
+  color: #9a9a9a;
+  white-space: nowrap;
+}
+
 .mt-row-actions {
   display: flex;
   align-items: center;

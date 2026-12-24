@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getTags, putTags } from '../lib/dynamodb'
-import { DEFAULT_TAGS, nextTagColor, TAG_COLORS } from '../constants/tags'
+import { DEFAULT_TAGS, nextTagColor, TAG_COLORS, isSystemTag } from '../constants/tags'
+import { useProgram } from '../context/ProgramContext'
 import TagChip from '../components/TagChip'
 import '../styles/ManageTags.css'
 
 export default function ManageTags() {
   const navigate = useNavigate()
+  const { workouts, activeWorkoutId } = useProgram()
   const [tags, setTags] = useState(null)
   const [newName, setNewName] = useState('')
   const [saving, setSaving] = useState(false)
@@ -46,6 +48,7 @@ export default function ManageTags() {
   }
 
   async function handleDelete(id) {
+    if (isSystemTag(tags.find(t => t.id === id))) return
     const next = tags.map(t => t.id === id ? { ...t, deleted: true } : t)
     await putTags(next)
     setTags(next)
@@ -53,6 +56,7 @@ export default function ManageTags() {
   }
 
   function startEdit(tag) {
+    if (isSystemTag(tag)) return
     setEditingId(tag.id)
     setEditName(tag.name)
     setEditColor(tag.color)
@@ -72,16 +76,28 @@ export default function ManageTags() {
   if (!tags) return <div className="manage-tags"><p>Loading...</p></div>
 
   const active = tags.filter(t => !t.deleted)
+  // System tags (e.g. Deload) first, then custom tags.
+  const ordered = [...active.filter(isSystemTag), ...active.filter(t => !isSystemTag(t))]
+  const activeMeta = workouts?.find(w => w.workoutId === activeWorkoutId)
 
   return (
     <div className="manage-tags">
       <button className="back" onClick={() => navigate('/manage')}>← Back</button>
       <h2>Manage Tags</h2>
-      <p className="mt-subtitle">Tags appear as selectable chips when logging a session.</p>
+      <p className="mt-subtitle">Tags are shown as labels during session logging.</p>
 
       <div className="mt-list">
-        {active.length === 0 && <p className="mt-empty">No tags yet.</p>}
-        {active.map(tag => (
+        {activeMeta?.name && (
+          <div className="mt-row mt-row--locked">
+            <span className="workout-chip" style={activeMeta.color ? { color: activeMeta.color.text } : undefined}>{activeMeta.name}</span>
+          </div>
+        )}
+        {ordered.map(tag => isSystemTag(tag) ? (
+          <div key={tag.id} className="mt-row mt-row--locked">
+            <TagChip tag={tag} />
+            <span className="mt-locked-label">Built-in</span>
+          </div>
+        ) : (
           <div key={tag.id} className={`mt-row${editingId === tag.id ? ' mt-row--editing' : ''}`}>
             {editingId === tag.id ? (
               <div className="mt-edit-form">

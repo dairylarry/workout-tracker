@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { resolveSessionTags, resolveHistoryTags, nextTagColor, TAG_COLORS } from '../constants/tags'
+import { resolveSessionTags, resolveHistoryTags, nextTagColor, TAG_COLORS, isSystemTag, DEFAULT_TAGS } from '../constants/tags'
 
 describe('resolveSessionTags', () => {
   it('returns tags array for a modern session', () => {
@@ -51,6 +51,29 @@ describe('resolveHistoryTags', () => {
   it('does not duplicate deload when already in tags', () => {
     const result = resolveHistoryTags({ deload: true, tags: ['deload'] })
     expect(result.filter(t => t === 'deload')).toHaveLength(1)
+  })
+})
+
+describe('isSystemTag', () => {
+  it('treats a tag flagged system:true as a system tag', () => {
+    expect(isSystemTag({ id: 'anything', system: true })).toBe(true)
+  })
+
+  it('treats the deload tag as a system tag even without the flag', () => {
+    expect(isSystemTag({ id: 'deload' })).toBe(true)
+  })
+
+  it('returns false for a custom tag', () => {
+    expect(isSystemTag({ id: 'travel', name: 'Travel' })).toBe(false)
+  })
+
+  it('handles null/undefined safely', () => {
+    expect(isSystemTag(null)).toBe(false)
+    expect(isSystemTag(undefined)).toBe(false)
+  })
+
+  it('flags the default deload tag', () => {
+    expect(isSystemTag(DEFAULT_TAGS[0])).toBe(true)
   })
 })
 

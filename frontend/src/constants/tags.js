@@ -13,11 +13,18 @@ export const TAG_COLORS = [
 ]
 
 export const DEFAULT_TAGS = [
-  { id: 'deload', name: 'Deload', color: TAG_COLORS[0] },
+  { id: 'deload', name: 'Deload', color: TAG_COLORS[0], system: true },
 ]
 
 export function nextTagColor(existingCount) {
   return TAG_COLORS[existingCount % TAG_COLORS.length]
+}
+
+// Built-in tags wired into app logic (e.g. deload drives chart/5-day behavior).
+// They can't be edited or deleted. Guarded by id too since older stored copies
+// predate the `system` flag.
+export function isSystemTag(tag) {
+  return tag?.system === true || tag?.id === 'deload'
 }
 
 // Returns effective tag IDs for a session, handling legacy sessions that stored
